@@ -14,7 +14,7 @@ Most "YouTube transcript" code you'll find is a scraper you run yourself: it wor
 
 - One API key, one bill, one thing to integrate against - not a scraper to patch every time YouTube changes its page structure
 - Search, channel, and playlist endpoints alongside transcripts, so you're not stitching together three different tools
-- A free tier (100 credits, no card) to try it before you commit to anything
+- Metered credits, with plans listed on the [pricing page](https://getyoutubetranscript.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-api)
 - A published OpenAPI spec and official Python and Node.js SDKs
 
 ## Endpoints
@@ -62,7 +62,7 @@ or:
 x-api-key: sk_live_...
 ```
 
-Get a key at [getyoutubetranscript.com](https://getyoutubetranscript.com/?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-api) (free tier, no card), or mint one in code with the self-serve signup flow - see [Examples](#examples).
+Get a key at [getyoutubetranscript.com](https://getyoutubetranscript.com/?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-api) (see [pricing](https://getyoutubetranscript.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-api) for plans and credits), or mint one in code with the self-serve signup flow - see [Examples](#examples).
 
 ## Quick start
 
@@ -382,16 +382,7 @@ Failed and rate-limited requests are never charged a credit - only a successful 
 
 ## Rate limits
 
-Rate limits are per API key, per plan tier:
-
-| Plan | Requests/minute |
-| --- | --- |
-| Free | 60 |
-| Monthly ($5/mo) | 200 |
-| Annual ($4.50/mo) | 300 |
-| Starter ($19/mo) | 300 |
-| Pro ($49/mo) | 400 |
-| Scale ($99/mo) | 600 |
+Rate limits are per API key, per plan tier. See the [API docs](https://getyoutubetranscript.com/docs?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-api) for the current limits.
 
 A `429` response includes `requestsThisMinute` so you can back off accordingly.
 
@@ -471,7 +462,7 @@ Where it and this API differ:
 | Search | Yes (`/search`) | No |
 | Channel data | Yes (`/channel/*`, `/resolve`) | No |
 | Playlist listing | Yes (`/playlist`) | No |
-| Cost | Free tier, then metered credits | Free, always |
+| Cost | Metered credits, see [pricing](https://getyoutubetranscript.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-api) | Free, always |
 | Maintenance | We maintain it | You update the package when YouTube changes something |
 
 If you're running a quick local script and don't want to sign up for anything, jdepoix's library is genuinely a good choice. If you're running on a server (especially a cloud provider IP that YouTube is more likely to rate-limit), want search/channel/playlist data too, or don't want to be the one who fixes the scraper when it breaks, that's what this API is for.
@@ -488,10 +479,10 @@ No. You only need a GetYouTubeTranscript API key, obtained from the dashboard or
 `/transcript` returns whatever captions are available for the video (creator-provided or YouTube auto-captions), in the language you request via `language`. By default, if a video has no captions at all, disabled captions, or no captions in the requested language, the endpoint returns a 404. Add `mode=auto` (captions if any, otherwise AI) or `mode=generate` (always AI) to get an AI speech-to-text transcript instead, at 3 credits per minute of video. See [AI transcripts](#ai-transcripts-for-videos-without-captions).
 
 **How much does it cost?**
-Free: 100 credits, no card required. Monthly: $5 for 1,000 credits/month, top-ups at $2.50/1,000. Annual: $4.50/mo (billed $54/year) for 1,000 credits/month, top-ups at $1.50/1,000 (40% cheaper). Developer plans: Starter $19 for 7,500 credits/month, Pro $49 for 25,000, Scale $99 for 60,000, all with top-ups at $1.50/1,000. 1 credit = 1 successful request; failed and rate-limited requests aren't charged. AI transcripts for videos without captions cost 3 credits per minute of video (minimum 3). Only `/credits`, a batch's status, AI job polling and the signup calls are free.
+Plans, prices and credits are on the [pricing page](https://getyoutubetranscript.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-api). 1 credit = 1 successful request; failed and rate-limited requests aren't charged. AI transcripts for videos without captions cost 3 credits per minute of video (minimum 3). Only `/credits`, a batch's status, AI job polling and the signup calls are free.
 
 **What are the rate limits?**
-60 requests/minute on the free tier, 200/min on Monthly, 300/min on Annual - see [Rate limits](#rate-limits).
+They depend on your plan; see [Rate limits](#rate-limits).
 
 ## Links
 
