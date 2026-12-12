@@ -322,7 +322,7 @@ Returns `data.channel_id`, `data.handle` (empty when the channel has none), `dat
 | `channel` | yes | Channel `@handle`, URL, or `UC...` id |
 | `days` | no | How many days back to return, 1-3650 (default 365) |
 
-Returns `data.channel_id`, `data.tracking_since` (first day we have numbers for, `YYYY-MM-DD` UTC, `null` for a channel never looked up before) and `data.points`: one `{date, subscribers, total_views, videos}` per UTC day, oldest first. Tracking starts the first time anyone looks a channel up on GetYouTubeTranscript, so a new channel returns an empty `points` list and the series fills in one point per day from then on.
+Returns `data.channel_id`, `data.tracking_since` (first day we have numbers for, `YYYY-MM-DD` UTC) and `data.points`: one `{date, subscribers, total_views, videos}` per UTC day, oldest first. Tracking starts the first time anyone looks a channel up on GetYouTubeTranscript, so for a channel not tracked before, this call records today's numbers as the first point and starts tracking it; the series then grows by one point a day.
 
 ### `GET /video/related`
 

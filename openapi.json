@@ -3800,7 +3800,7 @@
       "get": {
         "operationId": "getChannelHistory",
         "summary": "Get a channel's daily subscribers, views and video count over time",
-        "description": "Costs 1 credit per successful call. One point per UTC day, oldest first, from our own records. History only exists from the day a channel was first looked up on getyoutubetranscript.com: a new channel returns an empty points list and this call starts tracking it, so the series fills in from the next day.",
+        "description": "Costs 1 credit per successful call. One point per UTC day, oldest first, from our own records. History only exists from the day a channel was first looked up on getyoutubetranscript.com: for a channel we have not seen before, this call records today's numbers as the first point and starts tracking it, so the series grows by one point a day from then on.",
         "x-credit-cost": 1,
         "parameters": [
           {
