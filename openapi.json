@@ -1639,6 +1639,44 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "UPSTREAM_UNAVAILABLE: a temporary problem reaching or reading YouTube. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "upstreamUnavailable": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_UNAVAILABLE",
+                      "message": "Temporarily unable to fetch this video right now. Please try again shortly."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "UPSTREAM_TIMEOUT: YouTube did not answer within 25 seconds. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "upstreamTimeout": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_TIMEOUT",
+                      "message": "The transcript service took too long to respond. Please try again."
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -1841,6 +1879,16 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "UPSTREAM_UNAVAILABLE: the job failed because the video's audio could not be downloaded after several tries. Credits are refunded; start a new job later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         }
       }
@@ -2002,6 +2050,44 @@
                       "code": "RATE_LIMITED",
                       "message": "Rate limit exceeded for your plan tier.",
                       "requestsThisMinute": 61
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "UPSTREAM_UNAVAILABLE: a temporary problem reaching or reading YouTube. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "upstreamUnavailable": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_UNAVAILABLE",
+                      "message": "Temporarily unable to fetch this video right now. Please try again shortly."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "UPSTREAM_TIMEOUT: YouTube did not answer within 25 seconds. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "upstreamTimeout": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_TIMEOUT",
+                      "message": "The transcript service took too long to respond. Please try again."
                     }
                   }
                 }
@@ -2205,6 +2291,44 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "UPSTREAM_UNAVAILABLE: a temporary problem reaching or reading YouTube. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "upstreamUnavailable": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_UNAVAILABLE",
+                      "message": "Temporarily unable to fetch this video right now. Please try again shortly."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "UPSTREAM_TIMEOUT: YouTube did not answer within 25 seconds. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "upstreamTimeout": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_TIMEOUT",
+                      "message": "The transcript service took too long to respond. Please try again."
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -2351,6 +2475,44 @@
                       "code": "RATE_LIMITED",
                       "message": "Rate limit exceeded for your plan tier.",
                       "requestsThisMinute": 61
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "UPSTREAM_UNAVAILABLE: a temporary problem reaching or reading YouTube. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "upstreamUnavailable": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_UNAVAILABLE",
+                      "message": "Temporarily unable to fetch this video right now. Please try again shortly."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "UPSTREAM_TIMEOUT: YouTube did not answer within 25 seconds. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "upstreamTimeout": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_TIMEOUT",
+                      "message": "The transcript service took too long to respond. Please try again."
                     }
                   }
                 }
@@ -2626,6 +2788,44 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "UPSTREAM_UNAVAILABLE: a temporary problem reaching or reading YouTube. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "upstreamUnavailable": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_UNAVAILABLE",
+                      "message": "Temporarily unable to fetch this video right now. Please try again shortly."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "UPSTREAM_TIMEOUT: YouTube did not answer within 25 seconds. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "upstreamTimeout": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_TIMEOUT",
+                      "message": "The transcript service took too long to respond. Please try again."
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -2763,6 +2963,44 @@
                       "code": "RATE_LIMITED",
                       "message": "Rate limit exceeded for your plan tier.",
                       "requestsThisMinute": 61
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "UPSTREAM_UNAVAILABLE: a temporary problem reaching or reading YouTube. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "upstreamUnavailable": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_UNAVAILABLE",
+                      "message": "Temporarily unable to fetch this video right now. Please try again shortly."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "UPSTREAM_TIMEOUT: YouTube did not answer within 25 seconds. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "upstreamTimeout": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_TIMEOUT",
+                      "message": "The transcript service took too long to respond. Please try again."
                     }
                   }
                 }
@@ -2930,6 +3168,44 @@
                       "code": "RATE_LIMITED",
                       "message": "Rate limit exceeded for your plan tier.",
                       "requestsThisMinute": 61
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "UPSTREAM_UNAVAILABLE: a temporary problem reaching or reading YouTube. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "upstreamUnavailable": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_UNAVAILABLE",
+                      "message": "Temporarily unable to fetch this video right now. Please try again shortly."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "UPSTREAM_TIMEOUT: YouTube did not answer within 25 seconds. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "upstreamTimeout": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_TIMEOUT",
+                      "message": "The transcript service took too long to respond. Please try again."
                     }
                   }
                 }
@@ -3132,6 +3408,44 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "UPSTREAM_UNAVAILABLE: a temporary problem reaching or reading YouTube. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "upstreamUnavailable": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_UNAVAILABLE",
+                      "message": "Temporarily unable to fetch this video right now. Please try again shortly."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "UPSTREAM_TIMEOUT: YouTube did not answer within 25 seconds. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "upstreamTimeout": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_TIMEOUT",
+                      "message": "The transcript service took too long to respond. Please try again."
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -3294,6 +3608,44 @@
                       "code": "RATE_LIMITED",
                       "message": "Rate limit exceeded for your plan tier.",
                       "requestsThisMinute": 61
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "UPSTREAM_UNAVAILABLE: a temporary problem reaching or reading YouTube. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "upstreamUnavailable": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_UNAVAILABLE",
+                      "message": "Temporarily unable to fetch this video right now. Please try again shortly."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "UPSTREAM_TIMEOUT: YouTube did not answer within 25 seconds. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "upstreamTimeout": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_TIMEOUT",
+                      "message": "The transcript service took too long to respond. Please try again."
                     }
                   }
                 }
@@ -3468,6 +3820,44 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "UPSTREAM_UNAVAILABLE: a temporary problem reaching or reading YouTube. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "upstreamUnavailable": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_UNAVAILABLE",
+                      "message": "Temporarily unable to fetch this video right now. Please try again shortly."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "UPSTREAM_TIMEOUT: YouTube did not answer within 25 seconds. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "upstreamTimeout": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_TIMEOUT",
+                      "message": "The transcript service took too long to respond. Please try again."
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -3631,6 +4021,44 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "UPSTREAM_UNAVAILABLE: a temporary problem reaching or reading YouTube. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "upstreamUnavailable": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_UNAVAILABLE",
+                      "message": "Temporarily unable to fetch this video right now. Please try again shortly."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "UPSTREAM_TIMEOUT: YouTube did not answer within 25 seconds. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "upstreamTimeout": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_TIMEOUT",
+                      "message": "The transcript service took too long to respond. Please try again."
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -3787,6 +4215,44 @@
                       "code": "RATE_LIMITED",
                       "message": "Rate limit exceeded for your plan tier.",
                       "requestsThisMinute": 61
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "UPSTREAM_UNAVAILABLE: a temporary problem reaching or reading YouTube. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "upstreamUnavailable": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_UNAVAILABLE",
+                      "message": "Temporarily unable to fetch this video right now. Please try again shortly."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "UPSTREAM_TIMEOUT: YouTube did not answer within 25 seconds. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "upstreamTimeout": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_TIMEOUT",
+                      "message": "The transcript service took too long to respond. Please try again."
                     }
                   }
                 }
@@ -3967,6 +4433,44 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "UPSTREAM_UNAVAILABLE: a temporary problem reaching or reading YouTube. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "upstreamUnavailable": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_UNAVAILABLE",
+                      "message": "Temporarily unable to fetch this video right now. Please try again shortly."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "UPSTREAM_TIMEOUT: YouTube did not answer within 25 seconds. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "upstreamTimeout": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_TIMEOUT",
+                      "message": "The transcript service took too long to respond. Please try again."
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -4126,6 +4630,44 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "UPSTREAM_UNAVAILABLE: a temporary problem reaching or reading YouTube. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "upstreamUnavailable": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_UNAVAILABLE",
+                      "message": "Temporarily unable to fetch this video right now. Please try again shortly."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "UPSTREAM_TIMEOUT: YouTube did not answer within 25 seconds. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "upstreamTimeout": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_TIMEOUT",
+                      "message": "The transcript service took too long to respond. Please try again."
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -4276,6 +4818,44 @@
                       "code": "RATE_LIMITED",
                       "message": "Rate limit exceeded for your plan tier.",
                       "requestsThisMinute": 61
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "UPSTREAM_UNAVAILABLE: a temporary problem reaching or reading YouTube. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "upstreamUnavailable": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_UNAVAILABLE",
+                      "message": "Temporarily unable to fetch this video right now. Please try again shortly."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "UPSTREAM_TIMEOUT: YouTube did not answer within 25 seconds. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "upstreamTimeout": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_TIMEOUT",
+                      "message": "The transcript service took too long to respond. Please try again."
                     }
                   }
                 }
@@ -4442,6 +5022,44 @@
                       "code": "RATE_LIMITED",
                       "message": "Rate limit exceeded for your plan tier.",
                       "requestsThisMinute": 61
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "UPSTREAM_UNAVAILABLE: a temporary problem reaching or reading YouTube. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "upstreamUnavailable": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_UNAVAILABLE",
+                      "message": "Temporarily unable to fetch this video right now. Please try again shortly."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "UPSTREAM_TIMEOUT: YouTube did not answer within 25 seconds. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "upstreamTimeout": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_TIMEOUT",
+                      "message": "The transcript service took too long to respond. Please try again."
                     }
                   }
                 }
@@ -4620,6 +5238,44 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "UPSTREAM_UNAVAILABLE: a temporary problem reaching or reading YouTube. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "upstreamUnavailable": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_UNAVAILABLE",
+                      "message": "Temporarily unable to fetch this video right now. Please try again shortly."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "UPSTREAM_TIMEOUT: YouTube did not answer within 25 seconds. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "upstreamTimeout": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_TIMEOUT",
+                      "message": "The transcript service took too long to respond. Please try again."
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -4773,6 +5429,44 @@
                       "code": "RATE_LIMITED",
                       "message": "Rate limit exceeded for your plan tier.",
                       "requestsThisMinute": 61
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "UPSTREAM_UNAVAILABLE: a temporary problem reaching or reading YouTube. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "upstreamUnavailable": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_UNAVAILABLE",
+                      "message": "Temporarily unable to fetch this video right now. Please try again shortly."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "UPSTREAM_TIMEOUT: YouTube did not answer within 25 seconds. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "upstreamTimeout": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_TIMEOUT",
+                      "message": "The transcript service took too long to respond. Please try again."
                     }
                   }
                 }

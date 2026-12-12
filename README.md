@@ -396,6 +396,8 @@ Every error response has this shape:
 | 429 | `TOO_MANY_JOBS` | 5 AI transcripts already in progress, or too many failed today |
 | 500 | `INTERNAL_ERROR` | Something broke on our end |
 | 502 | `AI_FAILED` | The AI transcript could not be made. Credits are refunded |
+| 503 | `UPSTREAM_UNAVAILABLE` | A temporary problem reaching YouTube. Safe to retry with back-off (no `Retry-After` header is sent). From `/transcript/jobs`, it means the AI job failed because the audio could not be downloaded; credits are refunded |
+| 504 | `UPSTREAM_TIMEOUT` | YouTube did not answer within 25 seconds. Safe to retry with back-off (no `Retry-After` header is sent) |
 
 Failed and rate-limited requests are never charged a credit - only a successful (2xx) response consumes one. For batches, only videos that return a transcript are charged. AI transcript credits are refunded automatically if the job fails.
 
