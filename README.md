@@ -392,6 +392,7 @@ Every error response has this shape:
 | 404 | `JOB_NOT_FOUND` | No AI transcript job with this id for your account |
 | 422 | `LIVE_STREAM` / `TOO_LONG` / `AUDIO_UNAVAILABLE` | AI transcripts only: a live or upcoming stream, a video over 4 hours, or audio that could not be read |
 | 429 | `RATE_LIMITED` | Rate limit exceeded for your plan tier - response includes `requestsThisMinute` |
+| 429 | `UPSTREAM_RATE_LIMITED` | A temporary capacity limit on our side, not your plan's per-minute limit. Safe to retry with back-off (no `Retry-After` header is sent; it comes only with `RATE_LIMITED`). Not charged |
 | 429 | `TOO_MANY_BATCHES` | 5 batches still running for this account - wait for one to finish |
 | 429 | `TOO_MANY_JOBS` | 5 AI transcripts already in progress, or too many failed today |
 | 500 | `INTERNAL_ERROR` | Something broke on our end |

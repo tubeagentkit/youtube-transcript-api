@@ -1603,10 +1603,10 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for the key's plan tier (60/200/300 requests per minute on free/monthly/annual). Wait the number of seconds in the Retry-After header; every response also carries RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset (seconds until the minute window ends) so a client can pace itself. With mode=generate|auto, also TOO_MANY_JOBS: 5 AI transcripts already in progress, or too many failed today.",
+            "description": "RATE_LIMITED: Rate limit exceeded for the key's plan tier (60/200/300 requests per minute on free/monthly/annual). Wait the number of seconds in the Retry-After header; every response also carries RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset (seconds until the minute window ends) so a client can pace itself. With mode=generate|auto, also TOO_MANY_JOBS: 5 AI transcripts already in progress, or too many failed today. With translate, also UPSTREAM_RATE_LIMITED: a temporary capacity limit on our side, unrelated to your plan's per-minute limit. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
             "headers": {
               "Retry-After": {
-                "description": "Seconds until the rate-limit window resets.",
+                "description": "Seconds until the rate-limit window resets. Sent with RATE_LIMITED only.",
                 "schema": {
                   "type": "integer"
                 }
@@ -1624,6 +1624,13 @@
                       "code": "RATE_LIMITED",
                       "message": "Rate limit exceeded for your plan tier.",
                       "requestsThisMinute": 61
+                    }
+                  },
+                  "upstreamRateLimited": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_RATE_LIMITED",
+                      "message": "The transcript service is temporarily rate-limited. Please try again in a moment."
                     }
                   }
                 }
@@ -2265,10 +2272,10 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for the key's plan tier (60/200/300 requests per minute on free/monthly/annual). Wait the number of seconds in the Retry-After header; every response also carries RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset (seconds until the minute window ends) so a client can pace itself.",
+            "description": "RATE_LIMITED: Rate limit exceeded for the key's plan tier (60/200/300 requests per minute on free/monthly/annual). Wait the number of seconds in the Retry-After header; every response also carries RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset (seconds until the minute window ends) so a client can pace itself. Also UPSTREAM_RATE_LIMITED: a temporary capacity limit on our side, unrelated to your plan's per-minute limit. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
             "headers": {
               "Retry-After": {
-                "description": "Seconds until the rate-limit window resets.",
+                "description": "Seconds until the rate-limit window resets. Sent with RATE_LIMITED only.",
                 "schema": {
                   "type": "integer"
                 }
@@ -2286,6 +2293,13 @@
                       "code": "RATE_LIMITED",
                       "message": "Rate limit exceeded for your plan tier.",
                       "requestsThisMinute": 61
+                    }
+                  },
+                  "upstreamRateLimited": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_RATE_LIMITED",
+                      "message": "The transcript service is temporarily rate-limited. Please try again in a moment."
                     }
                   }
                 }
@@ -2762,10 +2776,10 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for the key's plan tier (60/200/300 requests per minute on free/monthly/annual). Wait the number of seconds in the Retry-After header; every response also carries RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset (seconds until the minute window ends) so a client can pace itself.",
+            "description": "RATE_LIMITED: Rate limit exceeded for the key's plan tier (60/200/300 requests per minute on free/monthly/annual). Wait the number of seconds in the Retry-After header; every response also carries RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset (seconds until the minute window ends) so a client can pace itself. Also UPSTREAM_RATE_LIMITED: a temporary capacity limit on our side, unrelated to your plan's per-minute limit. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
             "headers": {
               "Retry-After": {
-                "description": "Seconds until the rate-limit window resets.",
+                "description": "Seconds until the rate-limit window resets. Sent with RATE_LIMITED only.",
                 "schema": {
                   "type": "integer"
                 }
@@ -2783,6 +2797,13 @@
                       "code": "RATE_LIMITED",
                       "message": "Rate limit exceeded for your plan tier.",
                       "requestsThisMinute": 61
+                    }
+                  },
+                  "upstreamRateLimited": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_RATE_LIMITED",
+                      "message": "The transcript service is temporarily rate-limited. Please try again in a moment."
                     }
                   }
                 }
@@ -3147,10 +3168,10 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for the key's plan tier (60/200/300 requests per minute on free/monthly/annual). Wait the number of seconds in the Retry-After header; every response also carries RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset (seconds until the minute window ends) so a client can pace itself.",
+            "description": "RATE_LIMITED: Rate limit exceeded for the key's plan tier (60/200/300 requests per minute on free/monthly/annual). Wait the number of seconds in the Retry-After header; every response also carries RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset (seconds until the minute window ends) so a client can pace itself. Also UPSTREAM_RATE_LIMITED: a temporary capacity limit on our side, unrelated to your plan's per-minute limit. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
             "headers": {
               "Retry-After": {
-                "description": "Seconds until the rate-limit window resets.",
+                "description": "Seconds until the rate-limit window resets. Sent with RATE_LIMITED only.",
                 "schema": {
                   "type": "integer"
                 }
@@ -3168,6 +3189,13 @@
                       "code": "RATE_LIMITED",
                       "message": "Rate limit exceeded for your plan tier.",
                       "requestsThisMinute": 61
+                    }
+                  },
+                  "upstreamRateLimited": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_RATE_LIMITED",
+                      "message": "The transcript service is temporarily rate-limited. Please try again in a moment."
                     }
                   }
                 }
@@ -3382,10 +3410,10 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for the key's plan tier (60/200/300 requests per minute on free/monthly/annual). Wait the number of seconds in the Retry-After header; every response also carries RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset (seconds until the minute window ends) so a client can pace itself.",
+            "description": "RATE_LIMITED: Rate limit exceeded for the key's plan tier (60/200/300 requests per minute on free/monthly/annual). Wait the number of seconds in the Retry-After header; every response also carries RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset (seconds until the minute window ends) so a client can pace itself. Also UPSTREAM_RATE_LIMITED: a temporary capacity limit on our side, unrelated to your plan's per-minute limit. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
             "headers": {
               "Retry-After": {
-                "description": "Seconds until the rate-limit window resets.",
+                "description": "Seconds until the rate-limit window resets. Sent with RATE_LIMITED only.",
                 "schema": {
                   "type": "integer"
                 }
@@ -3403,6 +3431,13 @@
                       "code": "RATE_LIMITED",
                       "message": "Rate limit exceeded for your plan tier.",
                       "requestsThisMinute": 61
+                    }
+                  },
+                  "upstreamRateLimited": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_RATE_LIMITED",
+                      "message": "The transcript service is temporarily rate-limited. Please try again in a moment."
                     }
                   }
                 }
@@ -3587,10 +3622,10 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for the key's plan tier (60/200/300 requests per minute on free/monthly/annual). Wait the number of seconds in the Retry-After header; every response also carries RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset (seconds until the minute window ends) so a client can pace itself.",
+            "description": "RATE_LIMITED: Rate limit exceeded for the key's plan tier (60/200/300 requests per minute on free/monthly/annual). Wait the number of seconds in the Retry-After header; every response also carries RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset (seconds until the minute window ends) so a client can pace itself. Also UPSTREAM_RATE_LIMITED: a temporary capacity limit on our side, unrelated to your plan's per-minute limit. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
             "headers": {
               "Retry-After": {
-                "description": "Seconds until the rate-limit window resets.",
+                "description": "Seconds until the rate-limit window resets. Sent with RATE_LIMITED only.",
                 "schema": {
                   "type": "integer"
                 }
@@ -3608,6 +3643,13 @@
                       "code": "RATE_LIMITED",
                       "message": "Rate limit exceeded for your plan tier.",
                       "requestsThisMinute": 61
+                    }
+                  },
+                  "upstreamRateLimited": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_RATE_LIMITED",
+                      "message": "The transcript service is temporarily rate-limited. Please try again in a moment."
                     }
                   }
                 }
@@ -3794,10 +3836,10 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for the key's plan tier (60/200/300 requests per minute on free/monthly/annual). Wait the number of seconds in the Retry-After header; every response also carries RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset (seconds until the minute window ends) so a client can pace itself.",
+            "description": "RATE_LIMITED: Rate limit exceeded for the key's plan tier (60/200/300 requests per minute on free/monthly/annual). Wait the number of seconds in the Retry-After header; every response also carries RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset (seconds until the minute window ends) so a client can pace itself. Also UPSTREAM_RATE_LIMITED: a temporary capacity limit on our side, unrelated to your plan's per-minute limit. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
             "headers": {
               "Retry-After": {
-                "description": "Seconds until the rate-limit window resets.",
+                "description": "Seconds until the rate-limit window resets. Sent with RATE_LIMITED only.",
                 "schema": {
                   "type": "integer"
                 }
@@ -3815,6 +3857,13 @@
                       "code": "RATE_LIMITED",
                       "message": "Rate limit exceeded for your plan tier.",
                       "requestsThisMinute": 61
+                    }
+                  },
+                  "upstreamRateLimited": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_RATE_LIMITED",
+                      "message": "The transcript service is temporarily rate-limited. Please try again in a moment."
                     }
                   }
                 }
@@ -3995,10 +4044,10 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for the key's plan tier (60/200/300 requests per minute on free/monthly/annual). Wait the number of seconds in the Retry-After header; every response also carries RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset (seconds until the minute window ends) so a client can pace itself.",
+            "description": "RATE_LIMITED: Rate limit exceeded for the key's plan tier (60/200/300 requests per minute on free/monthly/annual). Wait the number of seconds in the Retry-After header; every response also carries RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset (seconds until the minute window ends) so a client can pace itself. Also UPSTREAM_RATE_LIMITED: a temporary capacity limit on our side, unrelated to your plan's per-minute limit. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
             "headers": {
               "Retry-After": {
-                "description": "Seconds until the rate-limit window resets.",
+                "description": "Seconds until the rate-limit window resets. Sent with RATE_LIMITED only.",
                 "schema": {
                   "type": "integer"
                 }
@@ -4016,6 +4065,13 @@
                       "code": "RATE_LIMITED",
                       "message": "Rate limit exceeded for your plan tier.",
                       "requestsThisMinute": 61
+                    }
+                  },
+                  "upstreamRateLimited": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_RATE_LIMITED",
+                      "message": "The transcript service is temporarily rate-limited. Please try again in a moment."
                     }
                   }
                 }
@@ -4604,10 +4660,10 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for the key's plan tier (60/200/300 requests per minute on free/monthly/annual). Wait the number of seconds in the Retry-After header; every response also carries RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset (seconds until the minute window ends) so a client can pace itself.",
+            "description": "RATE_LIMITED: Rate limit exceeded for the key's plan tier (60/200/300 requests per minute on free/monthly/annual). Wait the number of seconds in the Retry-After header; every response also carries RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset (seconds until the minute window ends) so a client can pace itself. Also UPSTREAM_RATE_LIMITED: a temporary capacity limit on our side, unrelated to your plan's per-minute limit. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
             "headers": {
               "Retry-After": {
-                "description": "Seconds until the rate-limit window resets.",
+                "description": "Seconds until the rate-limit window resets. Sent with RATE_LIMITED only.",
                 "schema": {
                   "type": "integer"
                 }
@@ -4625,6 +4681,13 @@
                       "code": "RATE_LIMITED",
                       "message": "Rate limit exceeded for your plan tier.",
                       "requestsThisMinute": 61
+                    }
+                  },
+                  "upstreamRateLimited": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_RATE_LIMITED",
+                      "message": "The transcript service is temporarily rate-limited. Please try again in a moment."
                     }
                   }
                 }
@@ -4797,10 +4860,10 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for the key's plan tier (60/200/300 requests per minute on free/monthly/annual). Wait the number of seconds in the Retry-After header; every response also carries RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset (seconds until the minute window ends) so a client can pace itself.",
+            "description": "RATE_LIMITED: Rate limit exceeded for the key's plan tier (60/200/300 requests per minute on free/monthly/annual). Wait the number of seconds in the Retry-After header; every response also carries RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset (seconds until the minute window ends) so a client can pace itself. Also UPSTREAM_RATE_LIMITED: a temporary capacity limit on our side, unrelated to your plan's per-minute limit. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
             "headers": {
               "Retry-After": {
-                "description": "Seconds until the rate-limit window resets.",
+                "description": "Seconds until the rate-limit window resets. Sent with RATE_LIMITED only.",
                 "schema": {
                   "type": "integer"
                 }
@@ -4818,6 +4881,13 @@
                       "code": "RATE_LIMITED",
                       "message": "Rate limit exceeded for your plan tier.",
                       "requestsThisMinute": 61
+                    }
+                  },
+                  "upstreamRateLimited": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_RATE_LIMITED",
+                      "message": "The transcript service is temporarily rate-limited. Please try again in a moment."
                     }
                   }
                 }
@@ -5001,10 +5071,10 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for the key's plan tier (60/200/300 requests per minute on free/monthly/annual). Wait the number of seconds in the Retry-After header; every response also carries RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset (seconds until the minute window ends) so a client can pace itself.",
+            "description": "RATE_LIMITED: Rate limit exceeded for the key's plan tier (60/200/300 requests per minute on free/monthly/annual). Wait the number of seconds in the Retry-After header; every response also carries RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset (seconds until the minute window ends) so a client can pace itself. Also UPSTREAM_RATE_LIMITED: a temporary capacity limit on our side, unrelated to your plan's per-minute limit. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
             "headers": {
               "Retry-After": {
-                "description": "Seconds until the rate-limit window resets.",
+                "description": "Seconds until the rate-limit window resets. Sent with RATE_LIMITED only.",
                 "schema": {
                   "type": "integer"
                 }
@@ -5022,6 +5092,13 @@
                       "code": "RATE_LIMITED",
                       "message": "Rate limit exceeded for your plan tier.",
                       "requestsThisMinute": 61
+                    }
+                  },
+                  "upstreamRateLimited": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_RATE_LIMITED",
+                      "message": "The transcript service is temporarily rate-limited. Please try again in a moment."
                     }
                   }
                 }
@@ -5212,10 +5289,10 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for the key's plan tier (60/200/300 requests per minute on free/monthly/annual). Wait the number of seconds in the Retry-After header; every response also carries RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset (seconds until the minute window ends) so a client can pace itself.",
+            "description": "RATE_LIMITED: Rate limit exceeded for the key's plan tier (60/200/300 requests per minute on free/monthly/annual). Wait the number of seconds in the Retry-After header; every response also carries RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset (seconds until the minute window ends) so a client can pace itself. Also UPSTREAM_RATE_LIMITED: a temporary capacity limit on our side, unrelated to your plan's per-minute limit. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
             "headers": {
               "Retry-After": {
-                "description": "Seconds until the rate-limit window resets.",
+                "description": "Seconds until the rate-limit window resets. Sent with RATE_LIMITED only.",
                 "schema": {
                   "type": "integer"
                 }
@@ -5233,6 +5310,13 @@
                       "code": "RATE_LIMITED",
                       "message": "Rate limit exceeded for your plan tier.",
                       "requestsThisMinute": 61
+                    }
+                  },
+                  "upstreamRateLimited": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_RATE_LIMITED",
+                      "message": "The transcript service is temporarily rate-limited. Please try again in a moment."
                     }
                   }
                 }
@@ -5408,10 +5492,10 @@
             }
           },
           "429": {
-            "description": "Rate limit exceeded for the key's plan tier (60/200/300 requests per minute on free/monthly/annual). Wait the number of seconds in the Retry-After header; every response also carries RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset (seconds until the minute window ends) so a client can pace itself.",
+            "description": "RATE_LIMITED: Rate limit exceeded for the key's plan tier (60/200/300 requests per minute on free/monthly/annual). Wait the number of seconds in the Retry-After header; every response also carries RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset (seconds until the minute window ends) so a client can pace itself. Also UPSTREAM_RATE_LIMITED: a temporary capacity limit on our side, unrelated to your plan's per-minute limit. Safe to retry with back-off (no Retry-After header is sent). Never charged.",
             "headers": {
               "Retry-After": {
-                "description": "Seconds until the rate-limit window resets.",
+                "description": "Seconds until the rate-limit window resets. Sent with RATE_LIMITED only.",
                 "schema": {
                   "type": "integer"
                 }
@@ -5429,6 +5513,13 @@
                       "code": "RATE_LIMITED",
                       "message": "Rate limit exceeded for your plan tier.",
                       "requestsThisMinute": 61
+                    }
+                  },
+                  "upstreamRateLimited": {
+                    "value": {
+                      "success": false,
+                      "code": "UPSTREAM_RATE_LIMITED",
+                      "message": "The transcript service is temporarily rate-limited. Please try again in a moment."
                     }
                   }
                 }
