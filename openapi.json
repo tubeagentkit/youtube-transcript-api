@@ -912,11 +912,11 @@
             "type": "string",
             "format": "date",
             "nullable": true,
-            "description": "First day (YYYY-MM-DD, UTC) we have numbers for. null when the channel was never looked up before this call."
+            "description": "First day (YYYY-MM-DD, UTC) we have numbers for. null only when we have no numbers for the channel (for example, its About panel shows none)."
           },
           "points": {
             "type": "array",
-            "description": "One point per UTC day, oldest first. Empty for a channel we only started tracking with this call.",
+            "description": "One point per UTC day, oldest first. A channel first looked up with this call has one point, today's.",
             "items": {
               "type": "object",
               "required": [
