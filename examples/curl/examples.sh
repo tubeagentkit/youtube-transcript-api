@@ -124,6 +124,18 @@ channel_banner() {
     "${BASE_URL}/channel/banner"
 }
 
+channel_about() {
+  run "GET /channel/about" "${auth_header[@]}" \
+    -G --data-urlencode "channel=@mkbhd" \
+    "${BASE_URL}/channel/about"
+}
+
+channel_history() {
+  run "GET /channel/history" "${auth_header[@]}" \
+    -G --data-urlencode "channel=@mkbhd" --data-urlencode "days=30" \
+    "${BASE_URL}/channel/history"
+}
+
 video_related() {
   run "GET /video/related" "${auth_header[@]}" \
     -G --data-urlencode "v=dQw4w9WgXcQ" \
@@ -194,6 +206,8 @@ case "${1:-all}" in
   channel_playlists) channel_playlists ;;
   channel_posts) channel_posts ;;
   channel_banner) channel_banner ;;
+  channel_about) channel_about ;;
+  channel_history) channel_history ;;
   video_related) video_related ;;
   video_dislikes) video_dislikes ;;
   video_details) video_details ;;
@@ -217,6 +231,8 @@ case "${1:-all}" in
     channel_playlists
     channel_posts
     channel_banner
+    channel_about
+    channel_history
     video_related
     video_dislikes
     video_details

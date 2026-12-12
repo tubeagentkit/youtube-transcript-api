@@ -829,6 +829,128 @@
           }
         }
       },
+      "ChannelAbout": {
+        "type": "object",
+        "required": [
+          "channel_id",
+          "handle",
+          "subscribers",
+          "total_views",
+          "videos",
+          "joined_date",
+          "joined_text",
+          "country",
+          "links"
+        ],
+        "properties": {
+          "channel_id": {
+            "type": "string"
+          },
+          "handle": {
+            "type": "string",
+            "description": "\"@mkbhd\", or empty when the channel has no handle."
+          },
+          "subscribers": {
+            "type": "integer",
+            "nullable": true,
+            "description": "Subscriber count as a number (YouTube rounds it, e.g. 21500000). null when hidden."
+          },
+          "total_views": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true,
+            "description": "Exact lifetime views. null when hidden."
+          },
+          "videos": {
+            "type": "integer",
+            "nullable": true,
+            "description": "Exact number of videos. null when hidden."
+          },
+          "joined_date": {
+            "type": "string",
+            "format": "date",
+            "nullable": true,
+            "description": "Join date as YYYY-MM-DD, as YouTube shows it in UTC (can differ by a day from a viewer's local date). null when it could not be read."
+          },
+          "joined_text": {
+            "type": "string",
+            "description": "The join date as YouTube wrote it, e.g. \"Joined Mar 21, 2008\"."
+          },
+          "country": {
+            "type": "string",
+            "description": "Country name as YouTube shows it, e.g. \"United States\". Empty when the channel set none."
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "The links on the About panel."
+          }
+        }
+      },
+      "ChannelHistory": {
+        "type": "object",
+        "required": [
+          "channel_id",
+          "tracking_since",
+          "points"
+        ],
+        "properties": {
+          "channel_id": {
+            "type": "string"
+          },
+          "tracking_since": {
+            "type": "string",
+            "format": "date",
+            "nullable": true,
+            "description": "First day (YYYY-MM-DD, UTC) we have numbers for. null when the channel was never looked up before this call."
+          },
+          "points": {
+            "type": "array",
+            "description": "One point per UTC day, oldest first. Empty for a channel we only started tracking with this call.",
+            "items": {
+              "type": "object",
+              "required": [
+                "date",
+                "subscribers",
+                "total_views",
+                "videos"
+              ],
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "subscribers": {
+                  "type": "integer",
+                  "nullable": true,
+                  "description": "Subscriber count as YouTube rounds it. null when hidden."
+                },
+                "total_views": {
+                  "type": "integer",
+                  "format": "int64",
+                  "nullable": true,
+                  "description": "Lifetime views that day. null when not recorded."
+                },
+                "videos": {
+                  "type": "integer",
+                  "nullable": true,
+                  "description": "Video count that day. null when not recorded."
+                }
+              }
+            }
+          }
+        }
+      },
       "VideoDislikes": {
         "type": "object",
         "required": [
@@ -3409,6 +3531,342 @@
                         }
                       ]
                     }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request - missing or invalid parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "missing": {
+                    "value": {
+                      "success": false,
+                      "code": "MISSING_API_KEY",
+                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header."
+                    }
+                  },
+                  "invalid": {
+                    "value": {
+                      "success": false,
+                      "code": "INVALID_API_KEY",
+                      "message": "This API key is invalid or has been revoked."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Out of credits.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "paymentRequired": {
+                    "value": {
+                      "success": false,
+                      "code": "PAYMENT_REQUIRED",
+                      "message": "You have used all your credits. Buy a top-up or upgrade your plan at https://getyoutubetranscript.com/dashboard?plans=developers#plans",
+                      "creditsLeft": 0,
+                      "topupCreditsLeft": 0,
+                      "upgradeUrl": "https://getyoutubetranscript.com/dashboard?plans=developers#plans"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Channel not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded for the key's plan tier (60/200/300 requests per minute on free/monthly/annual). Wait the number of seconds in the Retry-After header; every response also carries RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset (seconds until the minute window ends) so a client can pace itself.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until the rate-limit window resets.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "rateLimited": {
+                    "value": {
+                      "success": false,
+                      "code": "RATE_LIMITED",
+                      "message": "Rate limit exceeded for your plan tier.",
+                      "requestsThisMinute": 61
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/channel/about": {
+      "get": {
+        "operationId": "getChannelAbout",
+        "summary": "Get a channel's About panel: lifetime views, join date, country, video count, links",
+        "description": "Costs 1 credit per successful call. The channel's About panel: exact lifetime views, exact video count, subscribers, join date, country and the links the creator added. Remembered for a day.",
+        "x-credit-cost": 1,
+        "parameters": [
+          {
+            "name": "channel",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Channel @handle, URL, or UC... id. Aliases: channel_id, channelId."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The channel's About panel.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ChannelAbout"
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "channel_id": "UCBJycsmduvYEL83R_U4JriQ",
+                    "handle": "@mkbhd",
+                    "subscribers": 21500000,
+                    "total_views": 5953634115,
+                    "videos": 1873,
+                    "joined_date": "2008-03-21",
+                    "joined_text": "Joined Mar 21, 2008",
+                    "country": "United States",
+                    "links": [
+                      {
+                        "title": "Twitter",
+                        "url": "twitter.com/MKBHD"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request - missing or invalid parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "missing": {
+                    "value": {
+                      "success": false,
+                      "code": "MISSING_API_KEY",
+                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header."
+                    }
+                  },
+                  "invalid": {
+                    "value": {
+                      "success": false,
+                      "code": "INVALID_API_KEY",
+                      "message": "This API key is invalid or has been revoked."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Out of credits.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "paymentRequired": {
+                    "value": {
+                      "success": false,
+                      "code": "PAYMENT_REQUIRED",
+                      "message": "You have used all your credits. Buy a top-up or upgrade your plan at https://getyoutubetranscript.com/dashboard?plans=developers#plans",
+                      "creditsLeft": 0,
+                      "topupCreditsLeft": 0,
+                      "upgradeUrl": "https://getyoutubetranscript.com/dashboard?plans=developers#plans"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Channel not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded for the key's plan tier (60/200/300 requests per minute on free/monthly/annual). Wait the number of seconds in the Retry-After header; every response also carries RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset (seconds until the minute window ends) so a client can pace itself.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until the rate-limit window resets.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "rateLimited": {
+                    "value": {
+                      "success": false,
+                      "code": "RATE_LIMITED",
+                      "message": "Rate limit exceeded for your plan tier.",
+                      "requestsThisMinute": 61
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/channel/history": {
+      "get": {
+        "operationId": "getChannelHistory",
+        "summary": "Get a channel's daily subscribers, views and video count over time",
+        "description": "Costs 1 credit per successful call. One point per UTC day, oldest first, from our own records. History only exists from the day a channel was first looked up on getyoutubetranscript.com: a new channel returns an empty points list and this call starts tracking it, so the series fills in from the next day.",
+        "x-credit-cost": 1,
+        "parameters": [
+          {
+            "name": "channel",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Channel @handle, URL, or UC... id. Aliases: channel_id, channelId."
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3650,
+              "default": 365
+            },
+            "description": "How many days back to return."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The channel's daily series.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ChannelHistory"
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "channel_id": "UCBJycsmduvYEL83R_U4JriQ",
+                    "tracking_since": "2026-12-12",
+                    "points": [
+                      {
+                        "date": "2026-12-12",
+                        "subscribers": 21500000,
+                        "total_views": 5953634115,
+                        "videos": 1873
+                      },
+                      {
+                        "date": "2026-12-13",
+                        "subscribers": 21500000,
+                        "total_views": 5955120400,
+                        "videos": 1874
+                      }
+                    ]
                   }
                 }
               }

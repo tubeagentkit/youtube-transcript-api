@@ -36,6 +36,8 @@ All endpoints live under `https://getyoutubetranscript.com/api/v1`.
 | `GET` | `/channel/playlists` | 1 | A channel's playlists, paginated |
 | `GET` | `/channel/posts` | 1 | A channel's community posts, paginated |
 | `GET` | `/channel/banner` | 1 | A channel's banner (uncropped, plus every crop size) and avatar |
+| `GET` | `/channel/about` | 1 | A channel's About panel: exact lifetime views, video count, subscribers, join date, country, links |
+| `GET` | `/channel/history` | 1 | A channel's daily subscribers, views and video count over time |
 | `GET` | `/video/related` | 1 | The videos YouTube suggests next to a video |
 | `GET` | `/video/dislikes` | 1 | A video's estimated likes and dislikes |
 | `GET` | `/video` | 1 | A video's details: views, likes, upload date, duration, tags |
@@ -304,6 +306,23 @@ Returns `data.posts`: one `{position, id, url, text, links, published_time, like
 | `channel` | yes | Channel `@handle`, URL, or `UC...` id |
 
 Returns `data.avatar`, `data.has_banner` and `data.banner`: the uncropped `original`, the `largest` crop, and every crop in `sizes` (`{url, width, height}`).
+
+### `GET /channel/about`
+
+| Param | Required | Description |
+| --- | --- | --- |
+| `channel` | yes | Channel `@handle`, URL, or `UC...` id |
+
+Returns `data.channel_id`, `data.handle` (empty when the channel has none), `data.subscribers` (YouTube's rounded count), `data.total_views` (exact lifetime views), `data.videos` (exact count), `data.joined_date` (`YYYY-MM-DD`, as YouTube shows it in UTC), `data.joined_text` (e.g. `"Joined Mar 21, 2008"`), `data.country` (empty when not set) and `data.links` (each `{title, url}`). The numbers and `joined_date` are `null` when hidden. An unknown channel is a 404 `TRANSCRIPT_NOT_FOUND` and is not charged.
+
+### `GET /channel/history`
+
+| Param | Required | Description |
+| --- | --- | --- |
+| `channel` | yes | Channel `@handle`, URL, or `UC...` id |
+| `days` | no | How many days back to return, 1-3650 (default 365) |
+
+Returns `data.channel_id`, `data.tracking_since` (first day we have numbers for, `YYYY-MM-DD` UTC, `null` for a channel never looked up before) and `data.points`: one `{date, subscribers, total_views, videos}` per UTC day, oldest first. Tracking starts the first time anyone looks a channel up on GetYouTubeTranscript, so a new channel returns an empty `points` list and the series fills in one point per day from then on.
 
 ### `GET /video/related`
 
