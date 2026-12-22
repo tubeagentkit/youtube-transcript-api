@@ -507,6 +507,7 @@
                 },
                 "channel": {
                   "type": "object",
+                  "description": "The video's channel. Left out by /channel/videos, where every row belongs to the channel you asked for.",
                   "properties": {
                     "name": {
                       "type": "string"
@@ -571,6 +572,7 @@
                 },
                 "channel": {
                   "type": "object",
+                  "description": "The video's channel. Left out by /channel/videos, where every row belongs to the channel you asked for.",
                   "properties": {
                     "name": {
                       "type": "string"
@@ -750,6 +752,7 @@
                 },
                 "channel": {
                   "type": "object",
+                  "description": "The video's channel. Left out by /channel/videos, where every row belongs to the channel you asked for.",
                   "properties": {
                     "name": {
                       "type": "string"
@@ -1284,6 +1287,9 @@
   "paths": {
     "/transcript": {
       "get": {
+        "tags": [
+          "Transcripts"
+        ],
         "operationId": "getTranscript",
         "summary": "Get a YouTube video transcript",
         "description": "Full transcript for one video, plus title/author/thumbnail metadata. One block of text by default; add 'timestamps=true' to also get 'segments', one {start, duration, text} per caption line (times in seconds). Same credit cost either way. Provenance: language_code is the caption track actually returned and can differ from requested_language (YouTube falls back to the track it has); caption_type is 'manual' (creator-uploaded) or 'auto' (speech recognition), null when unknown for older transcripts; cached says whether it came from our stored copy, fetched at fetched_at. Failed requests (no captions, unavailable video) are never charged. AI transcripts for videos with no captions: set mode=auto (captions when the video has them, otherwise AI) or mode=generate (always AI). An AI transcript costs 3 credits per minute of video, rounded up, minimum 3; the X-Credits-Charged response header says what the call cost. Reading your own AI transcript again within 24 hours costs 0. Credits are taken when generation starts and refunded automatically if it fails. If generation takes longer than about 20 seconds the answer is 202 with a job; poll GET /transcript/jobs?id=<job_id> every 5 seconds (free). Videos up to 4 hours; live and upcoming streams are refused.",
@@ -1326,7 +1332,7 @@
               "type": "string",
               "pattern": "^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})?$"
             },
-            "description": "Language code to machine-translate the transcript into, e.g. 'es', 'de', 'zh-CN'. Each caption line is translated in place, so timestamps stay aligned. The response adds 'translated_to'; 'language_code' stays the source track. Same 1-credit cost. Cannot be combined with mode=generate or mode=auto."
+            "description": "Language code to machine-translate the transcript into, e.g. 'es', 'de', 'zh-CN'. Each caption line is translated in place, so timestamps stay aligned. The response adds 'translated_to'; 'language_code' stays the source track. Same 1-credit cost. A code the translator does not support answers 400 BAD_REQUEST and is not charged. Cannot be combined with mode=generate or mode=auto."
           },
           {
             "name": "mode",
@@ -1364,6 +1370,9 @@
                     },
                     "data": {
                       "$ref": "#/components/schemas/Transcript"
+                    },
+                    "job": {
+                      "$ref": "#/components/schemas/AiTranscriptJob"
                     }
                   }
                 },
@@ -1489,6 +1498,7 @@
                       ]
                     },
                     "data": {
+                      "type": "object",
                       "nullable": true,
                       "enum": [
                         null
@@ -1690,6 +1700,9 @@
     },
     "/transcript/jobs": {
       "get": {
+        "tags": [
+          "Transcripts"
+        ],
         "operationId": "getTranscriptJob",
         "summary": "Status or result of an AI transcript job",
         "description": "Poll this with the job_id from a 202 answer of GET /transcript?mode=generate|auto. Answers 200 with the transcript when the job is done, 202 while it is queued or running, or the job's error (e.g. AI_FAILED, AUDIO_UNAVAILABLE) when it failed; credits are refunded then. Free: the credits were taken when the job started. Only the account that started a job can read it. Jobs are kept 7 days.",
@@ -1902,6 +1915,9 @@
     },
     "/transcript/languages": {
       "get": {
+        "tags": [
+          "Transcripts"
+        ],
         "operationId": "getTranscriptLanguages",
         "summary": "List a video's caption languages",
         "description": "The caption languages a video offers, creator-uploaded ('manual') and YouTube speech recognition ('auto'), so you can pick one before calling /transcript. One entry per language and caption type. default_language_code is what /transcript returns when no language is given. A video with captions turned off returns an empty list. Costs 1 credit per successful call, like /transcript.",
@@ -2106,6 +2122,9 @@
     },
     "/search": {
       "get": {
+        "tags": [
+          "Search and playlists"
+        ],
         "operationId": "searchYoutube",
         "summary": "Search YouTube videos or channels",
         "description": "Provide 'q' for a first page, or 'page_token' (from a previous response's data.continuation_token) to continue. 'type' restricts results to one kind - it does not mix both.",
@@ -2349,6 +2368,9 @@
     },
     "/resolve": {
       "get": {
+        "tags": [
+          "Channels"
+        ],
         "operationId": "resolveChannelHandle",
         "summary": "Resolve a channel handle/URL to a channel ID",
         "description": "Costs 1 credit per successful call. The answer for a handle is remembered for a week.",
@@ -2538,6 +2560,9 @@
     },
     "/credits": {
       "get": {
+        "tags": [
+          "Account"
+        ],
         "operationId": "getCredits",
         "summary": "Check the remaining credit balance for this key",
         "description": "Free (0 credits) - still requires an API key and is still rate-limited. Same data the MCP get_credits tool returns. Credits come from two separate buckets - plan_credits_left (this period's plan allowance) and topup_credits_left (purchased top-ups, spent only once the plan allowance is 0) - so check total_credits_left, not plan_credits_left alone, for the real spendable balance.",
@@ -2638,6 +2663,9 @@
     },
     "/playlist": {
       "get": {
+        "tags": [
+          "Search and playlists"
+        ],
         "operationId": "listPlaylistVideos",
         "summary": "List every video in a playlist",
         "description": "Fully paginated. Provide 'list' for a first page, or 'continuation' (from a previous response's data.continuation_token) to fetch the next page. The token is opaque - don't inspect or construct it.",
@@ -2853,6 +2881,9 @@
     },
     "/channel/latest": {
       "get": {
+        "tags": [
+          "Channels"
+        ],
         "operationId": "getChannelLatestVideos",
         "summary": "Get a channel's metadata and latest uploads",
         "description": "Costs 1 credit per successful call. Returns the channel's details (title, handle, description, subscribers, video count, avatar) and its 15 newest uploads, remembered for an hour. For the complete, paginated upload history use /channel/videos instead.",
@@ -3033,6 +3064,9 @@
     },
     "/channel/search": {
       "get": {
+        "tags": [
+          "Channels"
+        ],
         "operationId": "searchChannelVideos",
         "summary": "Search within one channel's videos",
         "description": "Provide ('channel' and 'q') for a first page, or 'continuation' (from a previous response's data.continuation_token) to fetch the next page.",
@@ -3245,6 +3279,9 @@
     },
     "/channel/videos": {
       "get": {
+        "tags": [
+          "Channels"
+        ],
         "operationId": "listChannelVideos",
         "summary": "List every video a channel has uploaded",
         "description": "The channel's full upload list, paginated - not just the home-tab shelf /channel/latest returns. Provide 'channel' for a first page, or 'continuation' (from a previous response's data.continuation_token) to fetch the next page. 'tab' and 'sort' choose the list and its order; they apply to a first page only, since a continuation already carries them.",
@@ -3487,6 +3524,9 @@
     },
     "/channel/playlists": {
       "get": {
+        "tags": [
+          "Channels"
+        ],
         "operationId": "listChannelPlaylists",
         "summary": "List a channel's playlists",
         "description": "The channel's Playlists tab, paginated. Pass a playlist's id to /playlist to list its videos. Provide 'channel' for a first page, or 'continuation' (from a previous response's data.continuation_token) to fetch the next page.",
@@ -3699,6 +3739,9 @@
     },
     "/channel/posts": {
       "get": {
+        "tags": [
+          "Channels"
+        ],
         "operationId": "listChannelPosts",
         "summary": "List a channel's community posts",
         "description": "The channel's Posts tab, paginated: text, links, likes, comments and the attached image or poll. Provide 'channel' for a first page, or 'continuation' (from a previous response's data.continuation_token) to fetch the next page.",
@@ -3913,6 +3956,9 @@
     },
     "/channel/banner": {
       "get": {
+        "tags": [
+          "Channels"
+        ],
         "operationId": "getChannelBanner",
         "summary": "Get a channel's banner and avatar",
         "description": "Costs 1 credit per successful call. The channel's uncropped banner, every crop size YouTube serves, and its avatar. Remembered for a day. has_banner is false for a channel with no banner.",
@@ -4121,6 +4167,9 @@
     },
     "/channel/about": {
       "get": {
+        "tags": [
+          "Channels"
+        ],
         "operationId": "getChannelAbout",
         "summary": "Get a channel's About panel: lifetime views, join date, country, video count, links",
         "description": "Costs 1 credit per successful call. The channel's About panel: exact lifetime views, exact video count, subscribers, join date, country and the links the creator added. Remembered for a day.",
@@ -4320,6 +4369,9 @@
     },
     "/channel/history": {
       "get": {
+        "tags": [
+          "Channels"
+        ],
         "operationId": "getChannelHistory",
         "summary": "Get a channel's daily subscribers, views and video count over time",
         "description": "Costs 1 credit per successful call. One point per UTC day, oldest first, from our own records. History only exists from the day a channel was first looked up on getyoutubetranscript.com: for a channel we have not seen before, this call records today's numbers as the first point and starts tracking it, so the series grows by one point a day from then on.",
@@ -4533,6 +4585,9 @@
     },
     "/video/related": {
       "get": {
+        "tags": [
+          "Videos"
+        ],
         "operationId": "getRelatedVideos",
         "summary": "Get the videos YouTube suggests next to a video",
         "description": "Costs 1 credit per successful call. Returns the suggested videos with their id, title, link, channel, views, age, length and thumbnail. Pass an id to /transcript for what it says.",
@@ -4737,6 +4792,9 @@
     },
     "/video/dislikes": {
       "get": {
+        "tags": [
+          "Videos"
+        ],
         "operationId": "getVideoDislikes",
         "summary": "Get a video's estimated likes and dislikes",
         "description": "Costs 1 credit per successful call. YouTube no longer publishes dislikes, so these are estimates from Return YouTube Dislike (estimated is always true). Remembered for an hour.",
@@ -4937,6 +4995,9 @@
     },
     "/video": {
       "get": {
+        "tags": [
+          "Videos"
+        ],
         "operationId": "getVideoDetails",
         "summary": "Get a video's details",
         "description": "Costs 1 credit per successful call. Title, description, channel (with subscriber label), views, likes, upload date, duration, thumbnails and tags. views is an exact digit string; likes and subscribers are the rounded labels YouTube shows. Remembered for an hour.",
@@ -5148,6 +5209,9 @@
     },
     "/video/comments": {
       "get": {
+        "tags": [
+          "Videos"
+        ],
         "operationId": "getVideoComments",
         "summary": "Get a page of a video's comments",
         "description": "Costs 1 credit per successful page. Top comments first: text, commenter, likes, reply count and age. For the next page pass the same 'v' plus 'continuation' (the previous response's data.continuation_token); has_more is false on the last page. A 404 COMMENTS_DISABLED means comments are turned off or the video does not exist.",
@@ -5366,6 +5430,9 @@
     },
     "/tiktok/transcript": {
       "get": {
+        "tags": [
+          "Transcripts"
+        ],
         "operationId": "getTikTokTranscript",
         "summary": "Get a TikTok video's transcript",
         "description": "Costs 1 credit per successful call. The captions as timed segments, plus the author, description and caption language. Remembered for 7 days. A TikTok without captions is a 404 and is not charged.",
@@ -5569,6 +5636,9 @@
     },
     "/signup": {
       "post": {
+        "tags": [
+          "Account"
+        ],
         "operationId": "requestSignupOtp",
         "summary": "Agent self-signup, step 1: request an email OTP",
         "description": "No API key required - this is how a new caller gets one. Sends a 6-digit code good for 10 minutes.",
@@ -5637,6 +5707,9 @@
     },
     "/signup/verify": {
       "post": {
+        "tags": [
+          "Account"
+        ],
         "operationId": "verifySignupOtp",
         "summary": "Agent self-signup, step 2: verify the OTP and mint an API key",
         "description": "On success, creates the account if it does not exist yet (or signs in an existing one) and returns a freshly minted API key. The raw key is shown once - store it, it cannot be retrieved again.",
@@ -5717,6 +5790,9 @@
     },
     "/batch": {
       "post": {
+        "tags": [
+          "Transcripts"
+        ],
         "operationId": "createBatch",
         "summary": "Queue transcripts for up to 100 videos",
         "description": "Returns immediately with a batch_id; transcripts are fetched in the background. Poll GET /batch?id=... or pass webhook_url to be notified when it finishes. The call itself is free: 1 credit is charged per video that returns a transcript, and failed videos are never charged (e.g. 10 videos, 8 with captions = 8 credits; temporary failures are retried for you and never billed). Duplicate videos are fetched once. Send an Idempotency-Key header to make retries of this call safe. Webhooks POST {event, batch_id, status, total, succeeded, failed, credits_charged, results_url} with header X-GYT-Signature: t=<unix>,v1=<hex HMAC-SHA256 of '<t>.<raw body>' keyed with webhook_secret>. At most 5 unfinished batches per account; results are kept for 7 days.",
@@ -5919,6 +5995,9 @@
         }
       },
       "get": {
+        "tags": [
+          "Transcripts"
+        ],
         "operationId": "getBatch",
         "summary": "Batch status and a page of results",
         "description": "Items come back in submission order. Succeeded items include the transcript (and 'segments' if the batch asked for timestamps); failed items carry an error_code such as TRANSCRIPT_DISABLED, VIDEO_UNAVAILABLE, LANGUAGE_NOT_AVAILABLE or PAYMENT_REQUIRED. Free.",
@@ -6084,5 +6163,27 @@
         }
       }
     }
-  }
+  },
+  "tags": [
+    {
+      "name": "Transcripts",
+      "description": "Transcripts, caption languages, AI transcript jobs and batches."
+    },
+    {
+      "name": "Videos",
+      "description": "Video details, comments, related videos and dislikes."
+    },
+    {
+      "name": "Channels",
+      "description": "Resolve a channel, list its videos, playlists and posts, and read its profile and history."
+    },
+    {
+      "name": "Search and playlists",
+      "description": "Search YouTube and list the videos in a playlist."
+    },
+    {
+      "name": "Account",
+      "description": "Credit balance and self-service signup."
+    }
+  ]
 }
