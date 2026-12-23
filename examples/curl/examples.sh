@@ -166,6 +166,18 @@ tiktok_transcript() {
     "${BASE_URL}/tiktok/transcript"
 }
 
+file_transcribe() {
+  echo "=== POST /files/transcribe ==="
+  echo "Charged by audio length (3 credits per minute), so it is skipped in the batch run. Run it with your own file link:"
+  echo 'curl -X POST '"${BASE_URL}"'/files/transcribe -H "Authorization: Bearer $GYT_API_KEY" -H "Content-Type: application/json" -d '"'"'{"url":"https://example.com/episode.mp3"}'"'"''
+  echo
+}
+
+files() {
+  run "GET /files (finished file transcripts)" "${auth_header[@]}" \
+    "${BASE_URL}/files?status=done&limit=5"
+}
+
 channel_search() {
   run "GET /channel/search" "${auth_header[@]}" \
     -G --data-urlencode "channel=@mkbhd" --data-urlencode "q=iphone" \
@@ -213,6 +225,8 @@ case "${1:-all}" in
   video_details) video_details ;;
   video_comments) video_comments ;;
   tiktok_transcript) tiktok_transcript ;;
+  file_transcribe) file_transcribe ;;
+  files) files ;;
   playlist) playlist ;;
   credits) credits ;;
   signup) signup_flow ;;
@@ -238,6 +252,8 @@ case "${1:-all}" in
     video_details
     video_comments
     tiktok_transcript
+    file_transcribe
+    files
     playlist
     credits
     signup_flow

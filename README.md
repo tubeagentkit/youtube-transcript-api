@@ -43,6 +43,9 @@ All endpoints live under `https://getyoutubetranscript.com/api/v1`.
 | `GET` | `/video` | 1 | A video's details: views, likes, upload date, duration, tags |
 | `GET` | `/video/comments` | 1 / page | A page of a video's top comments |
 | `GET` | `/tiktok/transcript` | 1 | A TikTok video's transcript as timed segments |
+| `POST` | `/files/transcribe` | 3 per minute of audio | Speech-to-text for your own audio or video file from a direct https link; returns a `transcript_id` at once |
+| `GET` | `/files/transcript` | free | Status and full text of one file transcript |
+| `GET` | `/files` | free | Your file transcripts; `status=done` sorts finished ones by finish time, for polling |
 | `GET` | `/playlist` | 1 | List every video in a playlist, paginated |
 | `GET` | `/credits` | free | Check remaining credit balance, plan, and rate limit |
 | `POST` | `/signup` | free | Self-serve signup step 1: email a 6-digit OTP |
@@ -364,6 +367,45 @@ Returns `data.comments` (each `{comment_id, link, channel, published_date, text,
 | `url` | yes | TikTok video URL, short link (`vm.tiktok.com/...`) or numeric video ID |
 
 Returns `data.video_id`, `data.author`, `data.description` (up to 500 characters), `data.language` (e.g. `"eng-US"`), `data.auto_generated` and `data.segments` (each `{start, text}`, `start` in seconds). A TikTok without captions, or one that can't be found, is a 404 `TRANSCRIPT_NOT_FOUND` and is not charged.
+
+### `POST /files/transcribe`
+
+Transcribes your own recording: a meeting, podcast episode, lecture or voice note. Send a JSON body:
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `url` | yes | Direct https link to an MP3, M4A, WAV, MP4, MOV, WebM or other audio or video file. A web page or a YouTube link is refused (use `/transcript` for YouTube) |
+| `title` | no | A name for the transcript; defaults to the file name in the link |
+| `language` | no | Spoken language code such as `en`; detected when left out |
+| `callback_url` | no | A Zapier callback address (`https://hooks.zapier.com/...`): the finished or failed record is POSTed there once |
+
+Answers 202 with `data.transcript_id` and `data.status` (`queued`) straight away; speech-to-text runs in the background. Costs 3 credits per minute of audio, rounded up, charged when the transcript is finished. A failed transcript is not charged.
+
+```bash
+curl -X POST "https://getyoutubetranscript.com/api/v1/files/transcribe" \
+  -H "Authorization: Bearer $GYT_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"url": "https://example.com/podcast/episode-12.mp3", "title": "Episode 12"}'
+```
+
+### `GET /files/transcript`
+
+| Param | Required | Description |
+| --- | --- | --- |
+| `id` | yes | The `transcript_id` from `POST /files/transcribe` |
+| `format` | no | `text` (default), `timestamps`, `srt` or `vtt` |
+
+Returns one record: `transcript_id`, `status` (`queued`, `running`, `done` or `failed`), `status_text`, `source`, `title`, `language`, `duration_seconds`, `credits_charged`, `created_at`, `finished_at`, `error` and `text` (the whole transcript once `status` is `done`). Every field is always present, `null` when empty. A failed transcript is still a 200, with `status: "failed"` and `error: {code, message}` (for example `NO_SPEECH`, `TOO_LONG`, `BAD_LINK`). Free.
+
+### `GET /files`
+
+| Param | Required | Description |
+| --- | --- | --- |
+| `status` | no | `done` to list only finished transcripts, most recently finished first |
+| `limit` | no | 1 to 100, default 20 (at most 10 with `include_text`) |
+| `include_text` | no | `true` to add each transcript's text (needs `status=done`) |
+
+Returns `data.transcripts`, records in the same shape as `GET /files/transcript`. Lists every file transcript on the account, whether it was started through the API, the website or the MCP connector. Free.
 
 ### `GET /playlist`
 
