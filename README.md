@@ -395,7 +395,7 @@ curl -X POST "https://getyoutubetranscript.com/api/v1/files/transcribe" \
 | `id` | yes | The `transcript_id` from `POST /files/transcribe` |
 | `format` | no | `text` (default), `timestamps`, `srt` or `vtt` |
 
-Returns one record: `transcript_id`, `status` (`queued`, `running`, `done` or `failed`), `status_text`, `source`, `title`, `language`, `duration_seconds`, `credits_charged`, `created_at`, `finished_at`, `error` and `text` (the whole transcript once `status` is `done`). Every field is always present, `null` when empty. A failed transcript is still a 200, with `status: "failed"` and `error: {code, message}` (for example `NO_SPEECH`, `TOO_LONG`, `BAD_LINK`). Free.
+Returns one record: `transcript_id`, `status` (`queued`, `running`, `done` or `failed`; an upload started on the website or through the MCP connector shows `awaiting_upload` or `uploading` until its file arrives), `status_text`, `source`, `title`, `language`, `duration_seconds`, `credits_charged`, `created_at`, `finished_at`, `error` and `text` (the whole transcript once `status` is `done`). Every field is always present, `null` when empty. A failed transcript is still a 200, with `status: "failed"` and `error: {code, message}` (for example `NO_SPEECH`, `TOO_LONG`, `BAD_LINK`). Free.
 
 ### `GET /files`
 
