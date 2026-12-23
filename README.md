@@ -526,6 +526,8 @@ Other ways to use the [GetYouTubeTranscript API](https://getyoutubetranscript.co
 
 Comparing options, including other tools: [awesome-youtube-transcripts](https://github.com/tubeagentkit/awesome-youtube-transcripts) lists libraries, hosted APIs, MCP servers and speech-to-text tools for YouTube transcripts.
 
+For prices, free tiers and failure modes side by side, see [YouTube transcript API options compared](https://getyoutubetranscript.com/blog/best-youtube-transcript-apis).
+
 ## License
 
 MIT - see [LICENSE](./LICENSE). The GetYouTubeTranscript API itself is a proprietary hosted service; this repo's docs and example code are MIT.
