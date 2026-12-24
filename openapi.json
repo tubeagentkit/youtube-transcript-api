@@ -57,6 +57,16 @@
           "code": {
             "type": "string"
           },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "private",
+              "age_restricted",
+              "members_only",
+              "removed"
+            ],
+            "description": "Why the video cannot be read. Present on 404 VIDEO_UNAVAILABLE from the transcript endpoints when YouTube states the reason; absent otherwise (region-blocked videos, for example)."
+          },
           "message": {
             "type": "string"
           },
