@@ -17,6 +17,72 @@ Most "YouTube transcript" code you'll find is a scraper you run yourself: it wor
 - Metered credits, with plans listed on the [pricing page](https://getyoutubetranscript.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-api)
 - A published OpenAPI spec and official Python and Node.js SDKs
 
+## Quick start
+
+Get an API key at [getyoutubetranscript.com](https://getyoutubetranscript.com/?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-api), then:
+
+```bash
+curl "https://getyoutubetranscript.com/api/v1/transcript?v=jNQXAC9IVRw&language=en" \
+  -H "Authorization: Bearer sk_live_..."
+```
+
+### From the terminal
+
+The `gyt` command line wraps the same API: `npm install -g @tubeagentkit/cli`, then `gyt login` and `gyt transcript <url>`. See [tubeagentkit/youtube-transcript-cli](https://github.com/tubeagentkit/youtube-transcript-cli).
+
+## Response example
+
+```json
+{
+  "success": true,
+  "data": {
+    "video_id": "jNQXAC9IVRw",
+    "language_code": "en",
+    "requested_language": "en",
+    "caption_type": "manual",
+    "title": "Me at the zoo",
+    "author_name": "jawed",
+    "author_url": "https://www.youtube.com/channel/UC4QobU6STFB0P71PMvOGN5A",
+    "thumbnail_url": "https://i.ytimg.com/vi/jNQXAC9IVRw/hqdefault.jpg",
+    "transcript": "All right, so here we are, in front of the elephants...",
+    "word_count": 39,
+    "cached": true,
+    "fetched_at": "2026-09-20T03:10:58.938Z"
+  }
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `language_code` | The caption track actually returned |
+| `requested_language` | What you asked for. If it differs from `language_code`, YouTube didn't have that language |
+| `caption_type` | `manual` (uploaded by the creator), `auto` (YouTube speech recognition), `ai` (our AI transcript, see [AI transcripts](#ai-transcripts-for-videos-without-captions)), or `null` if unknown |
+| `cached` | `true` when served from the stored copy rather than fetched from YouTube just now |
+| `fetched_at` | ISO 8601 time it was fetched from YouTube |
+
+By default `/transcript` returns one block of plain text. Add `timestamps=true` to also get `data.segments`, one `{start, duration, text}` entry per caption line (times in seconds):
+
+```bash
+curl "https://getyoutubetranscript.com/api/v1/transcript?v=5e37ZT3SQbk&language=en&timestamps=true" \
+  -H "Authorization: Bearer sk_live_..."
+```
+
+```json
+{
+  "success": true,
+  "data": {
+    "video_id": "5e37ZT3SQbk",
+    "language_code": "en",
+    "transcript": "So, Reed, education, which a lot of ...",
+    "segments": [
+      { "start": 3.96, "duration": 4.56, "text": "So, Reed, education, which a lot of" }
+    ]
+  }
+}
+```
+
+The other fields are the same as above (shortened here). Without `timestamps=true` there is no `segments` key. It costs the same 1 credit.
+
 ## Endpoints
 
 All endpoints live under `https://getyoutubetranscript.com/api/v1`.
@@ -68,70 +134,6 @@ x-api-key: sk_live_...
 ```
 
 Get a key at [getyoutubetranscript.com](https://getyoutubetranscript.com/?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-api) (see [pricing](https://getyoutubetranscript.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-api) for plans and credits), or mint one in code with the self-serve signup flow - see [Examples](#examples).
-
-## Quick start
-
-```bash
-curl "https://getyoutubetranscript.com/api/v1/transcript?v=jNQXAC9IVRw&language=en" \
-  -H "Authorization: Bearer sk_live_..."
-```
-
-### From the terminal
-
-The `gyt` command line wraps the same API: `npm install -g @tubeagentkit/cli`, then `gyt login` and `gyt transcript <url>`. See [tubeagentkit/youtube-transcript-cli](https://github.com/tubeagentkit/youtube-transcript-cli).
-
-## Response example
-
-```json
-{
-  "success": true,
-  "data": {
-    "video_id": "jNQXAC9IVRw",
-    "language_code": "en",
-    "requested_language": "en",
-    "caption_type": "manual",
-    "title": "Me at the zoo",
-    "author_name": "jawed",
-    "author_url": "https://www.youtube.com/channel/UC4QobU6STFB0P71PVoOGeMg",
-    "thumbnail_url": "https://i.ytimg.com/vi/jNQXAC9IVRw/hqdefault.jpg",
-    "transcript": "All right, so here we are, in front of the elephants...",
-    "word_count": 39,
-    "cached": true,
-    "fetched_at": "2026-09-20T03:10:58.938Z"
-  }
-}
-```
-
-| Field | Meaning |
-| --- | --- |
-| `language_code` | The caption track actually returned |
-| `requested_language` | What you asked for. If it differs from `language_code`, YouTube didn't have that language |
-| `caption_type` | `manual` (uploaded by the creator), `auto` (YouTube speech recognition), `ai` (our AI transcript, see [AI transcripts](#ai-transcripts-for-videos-without-captions)), or `null` if unknown |
-| `cached` | `true` when served from the stored copy rather than fetched from YouTube just now |
-| `fetched_at` | ISO 8601 time it was fetched from YouTube |
-
-By default `/transcript` returns one block of plain text. Add `timestamps=true` to also get `data.segments`, one `{start, duration, text}` entry per caption line (times in seconds):
-
-```bash
-curl "https://getyoutubetranscript.com/api/v1/transcript?v=5e37ZT3SQbk&language=en&timestamps=true" \
-  -H "Authorization: Bearer sk_live_..."
-```
-
-```json
-{
-  "success": true,
-  "data": {
-    "video_id": "5e37ZT3SQbk",
-    "language_code": "en",
-    "transcript": "So, Reed, education, which a lot of ...",
-    "segments": [
-      { "start": 3.96, "duration": 4.56, "text": "So, Reed, education, which a lot of" }
-    ]
-  }
-}
-```
-
-The other fields are the same as above (shortened here). Without `timestamps=true` there is no `segments` key. It costs the same 1 credit.
 
 ## AI transcripts for videos without captions
 
