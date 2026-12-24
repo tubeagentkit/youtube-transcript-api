@@ -6162,6 +6162,433 @@
           }
         }
       }
+    },
+    "/files/transcribe": {
+      "post": {
+        "tags": [
+          "Your files"
+        ],
+        "operationId": "transcribeFileLink",
+        "summary": "Transcribe an audio or video file from a link",
+        "description": "Starts a speech-to-text transcript of a public https link to an audio or video file (not a web page and not a YouTube link: use GET /transcript for YouTube). Answers 202 with a transcript_id at once; read the result with GET /files/transcript?id=. Costs 3 credits per minute of audio, rounded up, charged when the transcript is finished; a failed transcript is not charged. Files up to 2 GB or 4 hours. Optional callback_url (Zapier's z.generateCallbackUrl, https://hooks.zapier.com only): the finished or failed record is POSTed there once, in the same shape as GET /files/transcript.",
+        "x-credit-cost": "3 credits per minute of audio, rounded up",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "url"
+                ],
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "Direct https link to the file."
+                  },
+                  "title": {
+                    "type": "string",
+                    "maxLength": 200,
+                    "description": "Defaults to the file name in the link."
+                  },
+                  "language": {
+                    "type": "string",
+                    "description": "Language code such as \"en\". Detected when left out."
+                  },
+                  "callback_url": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "A Zapier callback address (https://hooks.zapier.com/...)."
+                  }
+                }
+              },
+              "example": {
+                "url": "https://example.com/podcast/episode-12.mp3",
+                "title": "Episode 12"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Started.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "data": {
+                    "transcript_id": "0826c6a6-e526-4480-b5db-bea7e60b8c6c",
+                    "status": "queued"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "BAD_LINK (not https, a web page or a YouTube link) or BAD_REQUEST.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "missing": {
+                    "value": {
+                      "success": false,
+                      "code": "MISSING_API_KEY",
+                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header."
+                    }
+                  },
+                  "invalid": {
+                    "value": {
+                      "success": false,
+                      "code": "INVALID_API_KEY",
+                      "message": "This API key is invalid or has been revoked."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Out of credits.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "paymentRequired": {
+                    "value": {
+                      "success": false,
+                      "code": "PAYMENT_REQUIRED",
+                      "message": "You have used all your credits. Buy a top-up or upgrade your plan at https://getyoutubetranscript.com/dashboard?plans=developers#plans",
+                      "creditsLeft": 0,
+                      "topupCreditsLeft": 0,
+                      "upgradeUrl": "https://getyoutubetranscript.com/dashboard?plans=developers#plans"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded for the key's plan tier (60/200/300 requests per minute on free/monthly/annual). Wait the number of seconds in the Retry-After header; every response also carries RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset (seconds until the minute window ends) so a client can pace itself.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until the rate-limit window resets.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "rateLimited": {
+                    "value": {
+                      "success": false,
+                      "code": "RATE_LIMITED",
+                      "message": "Rate limit exceeded for your plan tier.",
+                      "requestsThisMinute": 61
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/files/transcript": {
+      "get": {
+        "tags": [
+          "Your files"
+        ],
+        "operationId": "getFileTranscript",
+        "summary": "Status and text of one file transcript",
+        "description": "Free. status is queued, running, done or failed; an upload started on the website or through the MCP connector is awaiting_upload or uploading until its file arrives. text holds the whole transcript once status is done (format text, timestamps, srt or vtt). A failed transcript is still a 200: status 'failed' with error {code, message}, for example NO_SPEECH, TOO_LONG or BAD_LINK.",
+        "x-credit-cost": 0,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "The transcript_id from POST /files/transcribe."
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "text",
+                "timestamps",
+                "srt",
+                "vtt"
+              ],
+              "default": "text"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The transcript record.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "data": {
+                    "transcript_id": "0826c6a6-e526-4480-b5db-bea7e60b8c6c",
+                    "status": "done",
+                    "status_text": null,
+                    "source": "link",
+                    "title": "Episode 12",
+                    "language": "en",
+                    "duration_seconds": 1820,
+                    "credits_charged": 93,
+                    "created_at": "2026-12-23T06:56:54.626Z",
+                    "finished_at": "2026-12-23T06:58:11.579Z",
+                    "error": null,
+                    "text": "Welcome back to the show..."
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request - missing or invalid parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "missing": {
+                    "value": {
+                      "success": false,
+                      "code": "MISSING_API_KEY",
+                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header."
+                    }
+                  },
+                  "invalid": {
+                    "value": {
+                      "success": false,
+                      "code": "INVALID_API_KEY",
+                      "message": "This API key is invalid or has been revoked."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No transcript with this id on this account (NOT_FOUND).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded for the key's plan tier (60/200/300 requests per minute on free/monthly/annual). Wait the number of seconds in the Retry-After header; every response also carries RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset (seconds until the minute window ends) so a client can pace itself.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until the rate-limit window resets.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "rateLimited": {
+                    "value": {
+                      "success": false,
+                      "code": "RATE_LIMITED",
+                      "message": "Rate limit exceeded for your plan tier.",
+                      "requestsThisMinute": 61
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/files": {
+      "get": {
+        "tags": [
+          "Your files"
+        ],
+        "operationId": "listFileTranscripts",
+        "summary": "List the account's file transcripts",
+        "description": "Free. Every file transcript on the account (from any key, the website and the MCP connector), newest first. With status=done: finished ones only, most recently finished first, which suits a polling trigger; include_text=true adds the text (limit up to 10 then).",
+        "x-credit-cost": 0,
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "done"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "include_text",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A list of transcript records (text null unless include_text).",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "data": {
+                    "transcripts": [
+                      {
+                        "transcript_id": "0826c6a6-e526-4480-b5db-bea7e60b8c6c",
+                        "status": "done",
+                        "status_text": null,
+                        "source": "link",
+                        "title": "Episode 12",
+                        "language": "en",
+                        "duration_seconds": 1820,
+                        "credits_charged": 93,
+                        "created_at": "2026-12-23T06:56:54.626Z",
+                        "finished_at": "2026-12-23T06:58:11.579Z",
+                        "error": null,
+                        "text": null
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request - missing or invalid parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "missing": {
+                    "value": {
+                      "success": false,
+                      "code": "MISSING_API_KEY",
+                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header."
+                    }
+                  },
+                  "invalid": {
+                    "value": {
+                      "success": false,
+                      "code": "INVALID_API_KEY",
+                      "message": "This API key is invalid or has been revoked."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded for the key's plan tier (60/200/300 requests per minute on free/monthly/annual). Wait the number of seconds in the Retry-After header; every response also carries RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset (seconds until the minute window ends) so a client can pace itself.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until the rate-limit window resets.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "rateLimited": {
+                    "value": {
+                      "success": false,
+                      "code": "RATE_LIMITED",
+                      "message": "Rate limit exceeded for your plan tier.",
+                      "requestsThisMinute": 61
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "tags": [
@@ -6180,6 +6607,10 @@
     {
       "name": "Search and playlists",
       "description": "Search YouTube and list the videos in a playlist."
+    },
+    {
+      "name": "Your files",
+      "description": "Speech-to-text for your own audio and video files, by link."
     },
     {
       "name": "Account",
