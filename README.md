@@ -524,7 +524,7 @@ Where it and this API differ:
 | | This API | jdepoix/youtube-transcript-api |
 | --- | --- | --- |
 | Runs where | Our servers (hosted) | Your machine / your server, from your own IP |
-| Cloud hosting | Not affected - we handle the scraping infra | Frequently blocked by YouTube on AWS/GCP/Azure IP ranges |
+| Cloud hosting | Not affected - we handle the scraping infra | Frequently blocked by YouTube on AWS/GCP/Azure IP ranges ([what each error means](https://github.com/tubeagentkit/youtube-transcript-errors)) |
 | Language | Any HTTP client | Python only |
 | Search | Yes (`/search`) | No |
 | Channel data | Yes (`/channel/*`, `/resolve`) | No |
