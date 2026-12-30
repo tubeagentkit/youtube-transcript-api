@@ -536,6 +536,12 @@ If you're running a quick local script and don't want to sign up for anything, j
 
 ## FAQ
 
+**What is GetYouTubeTranscript?**
+GetYouTubeTranscript is a web tool, Chrome extension, REST API and MCP server that returns the transcript of a YouTube video as text, with timestamps if you want them.
+
+**Is the API a separate plan?**
+No. Every GetYouTubeTranscript plan includes the REST API and the MCP server, and the free credits work there too. Bigger plans add credits and higher rate limits. Current plans: [pricing page](https://getyoutubetranscript.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-api).
+
 **Is there an official YouTube transcript API?**
 Not for arbitrary videos. The official YouTube Data API has a `captions.download` method, but it only works for videos you own and requires OAuth as the channel owner. GetYouTubeTranscript is an independent hosted API (not affiliated with YouTube or Google) that returns the transcript of any public video with captions, along with search, channel, and playlist data.
 
@@ -555,7 +561,7 @@ They depend on your plan; see [Rate limits](#rate-limits).
 
 - [Docs](https://getyoutubetranscript.com/docs?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-api)
 - [OpenAPI spec (live)](https://getyoutubetranscript.com/openapi.json) - the copy in this repo ([`openapi.json`](./openapi.json)) is a snapshot; the live URL is canonical
-- [Pricing](https://getyoutubetranscript.com/?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-api)
+- [Pricing](https://getyoutubetranscript.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-api)
 - [GetYouTubeTranscript on GitHub](https://github.com/tubeagentkit)
 
 ## Related projects
