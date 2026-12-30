@@ -554,6 +554,9 @@ No. You only need a GetYouTubeTranscript API key, obtained from the dashboard or
 **How much does it cost?**
 Plans, prices and credits are on the [pricing page](https://getyoutubetranscript.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-api). 1 credit = 1 successful request; failed and rate-limited requests aren't charged. AI transcripts for videos without captions cost 3 credits per minute of video (minimum 3). Only `/credits`, a batch's status, AI job polling and the signup calls are free.
 
+**Does it list every video on a channel or in a playlist?**
+Every public one, in our tests. On 30 December 2026 we compared `/channel/videos` (tabs `videos`, `shorts` and `streams`) and `/playlist` with YouTube's official Data API: all 423 uploads it lists for three channels were there, and 599 of 601 videos in five playlists. The other two were private.
+
 **What are the rate limits?**
 They depend on your plan; see [Rate limits](#rate-limits).
 
