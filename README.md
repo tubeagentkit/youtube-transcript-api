@@ -195,7 +195,7 @@ cat job.json
 | Param | Required | Description |
 | --- | --- | --- |
 | `v` | yes | YouTube video URL (full or short) or an 11-character video ID |
-| `language` | no | Caption language code, e.g. `en`, `es` (default `en`) |
+| `language` | no | Caption language code, e.g. `en`, `es` (default `en`). Not available on this video? You get another track, named in `language_code` |
 | `timestamps` | no | Set to `true` to also return `data.segments`: one `{start, duration, text}` per caption line, times in seconds. Same 1 credit. |
 | `translate` | no | Language code to translate the transcript into, e.g. `es`. Not with `mode=auto` or `mode=generate` |
 | `mode` | no | `native` (default, captions only), `auto` (captions, else AI) or `generate` (always AI). See [AI transcripts](#ai-transcripts-for-videos-without-captions) |
@@ -550,7 +550,10 @@ Not for arbitrary videos. The official YouTube Data API has a `captions.download
 No. You only need a GetYouTubeTranscript API key, obtained from the dashboard or the self-serve `/signup` + `/signup/verify` flow. No Google Cloud project, no OAuth.
 
 **Does it work for videos without captions?**
-`/transcript` returns whatever captions are available for the video (creator-provided or YouTube auto-captions), in the language you request via `language`. By default, if a video has no captions at all, disabled captions, or no captions in the requested language, the endpoint returns a 404. Add `mode=auto` (captions if any, otherwise AI) or `mode=generate` (always AI) to get an AI speech-to-text transcript instead, at 3 credits per minute of video. See [AI transcripts](#ai-transcripts-for-videos-without-captions).
+`/transcript` returns whatever captions are available for the video (creator-provided or YouTube auto-captions), in the language you request via `language`. If the video has captions, but not in that language, you get another track it does have, and `language_code` names it (see below). By default, a video with no captions at all, or with captions turned off, returns a 404. Add `mode=auto` (captions if any, otherwise AI) or `mode=generate` (always AI) to get an AI speech-to-text transcript instead, at 3 credits per minute of video. See [AI transcripts](#ai-transcripts-for-videos-without-captions).
+
+**What happens if the video has no captions in the language I ask for?**
+You still get a transcript. The API picks the exact code first, then the same language in another region (`pt` returns a `pt-BR` track, and the other way round), then another track the video has. It is one request and one credit in every case. Compare `language_code` with `requested_language` to see whether you got the language you asked for, or add `translate=<code>` to get the text translated.
 
 **How much does it cost?**
 Plans, prices and credits are on the [pricing page](https://getyoutubetranscript.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-api). 1 credit = 1 successful request; failed and rate-limited requests aren't charged. AI transcripts for videos without captions cost 3 credits per minute of video (minimum 3). Only `/credits`, a batch's status, AI job polling and the signup calls are free.

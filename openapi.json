@@ -1503,7 +1503,7 @@
               "type": "string",
               "default": "en"
             },
-            "description": "Caption language code, e.g. 'en', 'es'."
+            "description": "Caption language code, e.g. 'en', 'es'. The track is chosen in this order: the exact code, the same language in another region (pt returns a pt-BR track, pt-BR returns a pt track), then a track in another language. It is one request and one credit in every case; language_code in the response names the track you got."
           },
           {
             "name": "timestamps",
@@ -1538,7 +1538,7 @@
               ],
               "default": "native"
             },
-            "description": "'native': captions only (1 credit). 'auto': captions if the video has any (1 credit), otherwise an AI speech-to-text transcript. 'generate': always an AI transcript. AI transcripts cost 3 credits per minute of video (rounded up, minimum 3). With an AI mode, 'language' is the language spoken; omit it to use the video's own audio language."
+            "description": "'native': captions only (1 credit). 'auto': captions if the video has any (1 credit), otherwise an AI speech-to-text transcript. 'generate': always an AI transcript. AI transcripts cost 3 credits per minute of video (rounded up, minimum 3). With an AI mode, 'language' is the language spoken; omit it to use the video's own audio language. Use 'generate' when the only captions are in another language than the speech, e.g. recent Mandarin videos that only have automatic English captions."
           }
         ],
         "responses": {
