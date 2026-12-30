@@ -360,7 +360,7 @@ Returns `data.title`, `data.description`, `data.channel` (`id`, `name`, `subscri
 | `v` | yes | Video ID or full YouTube URL, on every page |
 | `continuation` | no | `data.continuation_token` from the previous page, sent with the same `v` |
 
-Returns `data.comments` (each `{comment_id, link, channel, published_date, text, likes, replies}`), `data.has_more` and `data.continuation_token` (`null` on the last page). 1 credit per page. A 404 `COMMENTS_DISABLED` means comments are turned off or the video does not exist.
+Returns `data.comments` (each `{comment_id, link, channel, published_date, text, likes, replies}`, plus `replies_next_page_token` when it has replies: pass that as `continuation` to read the first ones, up to 10), `data.has_more` and `data.continuation_token` (`null` on the last page). 1 credit per page. A 404 `COMMENTS_DISABLED` means comments are turned off or the video does not exist.
 
 ### `GET /tiktok/transcript`
 
