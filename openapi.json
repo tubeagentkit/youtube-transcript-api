@@ -55,7 +55,8 @@
             ]
           },
           "code": {
-            "type": "string"
+            "type": "string",
+            "description": "Stable error code to branch on, e.g. TRANSCRIPT_DISABLED or RATE_LIMITED."
           },
           "reason": {
             "type": "string",
@@ -63,12 +64,15 @@
               "private",
               "age_restricted",
               "members_only",
-              "removed"
+              "removed",
+              "live_now",
+              "upcoming"
             ],
-            "description": "Why the video cannot be read. Present on 404 VIDEO_UNAVAILABLE from the transcript endpoints when YouTube states the reason; absent otherwise (region-blocked videos, for example)."
+            "description": "Why there is no transcript. On 404 VIDEO_UNAVAILABLE from the transcript endpoints: private, age_restricted, members_only or removed, when YouTube states it. On 404 TRANSCRIPT_DISABLED: live_now or upcoming for a stream that has not ended, so try again after it has. Absent otherwise (region-blocked videos, for example)."
           },
           "message": {
-            "type": "string"
+            "type": "string",
+            "description": "What went wrong, in plain English."
           },
           "creditsLeft": {
             "type": "integer",
@@ -118,14 +122,16 @@
         ],
         "properties": {
           "video_id": {
-            "type": "string"
+            "type": "string",
+            "description": "11-character YouTube video ID."
           },
           "language_code": {
             "type": "string",
             "description": "Track actually returned. Can differ from requested_language: YouTube falls back to the track it has (e.g. 'en' to 'en-GB')."
           },
           "requested_language": {
-            "type": "string"
+            "type": "string",
+            "description": "The language you asked for (en when you sent none)."
           },
           "translated_to": {
             "type": "string",
@@ -143,23 +149,28 @@
             "description": "'manual' (creator captions), 'auto' (YouTube speech recognition), or 'ai' (our AI speech-to-text transcript, mode=generate|auto only). Null when unknown."
           },
           "title": {
-            "type": "string"
+            "type": "string",
+            "description": "Video title."
           },
           "author_name": {
-            "type": "string"
+            "type": "string",
+            "description": "Channel name."
           },
           "author_url": {
-            "type": "string"
+            "type": "string",
+            "description": "Channel URL."
           },
           "thumbnail_url": {
-            "type": "string"
+            "type": "string",
+            "description": "Image URL."
           },
           "transcript": {
             "type": "string",
             "description": "The whole transcript as one block of text."
           },
           "word_count": {
-            "type": "integer"
+            "type": "integer",
+            "description": "Number of words in transcript."
           },
           "cached": {
             "type": "boolean",
@@ -167,6 +178,7 @@
           },
           "fetched_at": {
             "type": "string",
+            "description": "When this transcript was fetched or made.",
             "format": "date-time",
             "nullable": true
           },
@@ -182,13 +194,16 @@
               ],
               "properties": {
                 "start": {
-                  "type": "number"
+                  "type": "number",
+                  "description": "Start time in seconds."
                 },
                 "duration": {
-                  "type": "number"
+                  "type": "number",
+                  "description": "How long the line is shown, in seconds."
                 },
                 "text": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "The words of this line."
                 }
               }
             }
@@ -220,10 +235,12 @@
         "properties": {
           "job_id": {
             "type": "string",
+            "description": "Pass it as id to /transcript/jobs.",
             "format": "uuid"
           },
           "status": {
             "type": "string",
+            "description": "queued and running mean keep polling; done and failed are final.",
             "enum": [
               "queued",
               "running",
@@ -232,7 +249,8 @@
             ]
           },
           "video_id": {
-            "type": "string"
+            "type": "string",
+            "description": "11-character YouTube video ID."
           },
           "credits_charged": {
             "type": "integer",
@@ -248,6 +266,7 @@
           },
           "created_at": {
             "type": "string",
+            "description": "When the job started.",
             "format": "date-time"
           },
           "error": {
@@ -255,10 +274,12 @@
             "description": "Present only when status is 'failed'.",
             "properties": {
               "code": {
-                "type": "string"
+                "type": "string",
+                "description": "Stable error code."
               },
               "message": {
-                "type": "string"
+                "type": "string",
+                "description": "Why the job failed."
               }
             }
           }
@@ -272,7 +293,8 @@
         ],
         "properties": {
           "video_id": {
-            "type": "string"
+            "type": "string",
+            "description": "11-character YouTube video ID."
           },
           "default_language_code": {
             "type": "string",
@@ -280,6 +302,7 @@
           },
           "languages": {
             "type": "array",
+            "description": "Every caption track the video has.",
             "items": {
               "type": "object",
               "required": [
@@ -289,10 +312,12 @@
               ],
               "properties": {
                 "language_code": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Pass it as language to /transcript."
                 },
                 "name": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Track name as YouTube shows it, e.g. \"Korean (auto-generated)\"."
                 },
                 "caption_type": {
                   "type": "string",
@@ -311,10 +336,12 @@
         "description": "type=video (default) returns 'video_results'; type=channel returns 'channel_results'.",
         "properties": {
           "query": {
-            "type": "string"
+            "type": "string",
+            "description": "The search you sent."
           },
           "video_results": {
             "type": "array",
+            "description": "Videos found, on type=video.",
             "items": {
               "type": "object",
               "required": [
@@ -323,45 +350,57 @@
               ],
               "properties": {
                 "title": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Video title."
                 },
                 "link": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Watch URL."
                 },
                 "videoId": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "11-character YouTube video ID. Pass it as v to /transcript."
                 },
                 "channel": {
                   "type": "object",
                   "properties": {
                     "name": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "Channel name."
                     },
                     "link": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "Channel URL."
                     },
                     "thumbnail": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "Image URL."
                     },
                     "verified": {
-                      "type": "boolean"
+                      "type": "boolean",
+                      "description": "true when the channel has a verification badge."
                     }
                   }
                 },
                 "published_date": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Relative, as YouTube shows it, e.g. \"4y ago\". Empty on live streams."
                 },
                 "views": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "As YouTube shows it, e.g. \"59,524,506 views\". Empty on live streams."
                 },
                 "length": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Length as YouTube shows it, e.g. \"6:10:58\". Empty on live streams."
                 },
                 "description": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Snippet of the video description."
                 },
                 "extensions": {
                   "type": "array",
+                  "description": "Badges on the result, e.g. \"LIVE\" or \"4K\".",
                   "items": {
                     "type": "string"
                   }
@@ -370,21 +409,25 @@
                   "type": "object",
                   "properties": {
                     "static": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "Still image URL."
                     },
                     "rich": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "Moving preview URL, or empty."
                     }
                   }
                 },
                 "position": {
-                  "type": "integer"
+                  "type": "integer",
+                  "description": "Place in this page of results, starting at 0."
                 }
               }
             }
           },
           "channel_results": {
             "type": "array",
+            "description": "Channels found, on type=channel.",
             "items": {
               "type": "object",
               "required": [
@@ -393,34 +436,43 @@
               ],
               "properties": {
                 "title": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Channel name."
                 },
                 "channelId": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Channel ID, starting with UC."
                 },
                 "link": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Channel URL."
                 },
                 "thumbnail": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Image URL."
                 },
                 "subscribers": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "As YouTube shows it, e.g. \"3.53M subscribers\"."
                 },
                 "handle": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "The @handle, e.g. \"@mkbhd\"."
                 },
                 "description": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Snippet of the channel description."
                 },
                 "verified": {
-                  "type": "boolean"
+                  "type": "boolean",
+                  "description": "true when the channel has a verification badge."
                 }
               }
             }
           },
           "totalResults": {
-            "type": "integer"
+            "type": "integer",
+            "description": "Number of results on this page."
           },
           "continuation_token": {
             "type": "string",
@@ -433,20 +485,24 @@
         "type": "object",
         "required": [
           "channel_id",
-          "title"
+          "resolved_via"
         ],
         "properties": {
           "channel_id": {
-            "type": "string"
+            "type": "string",
+            "description": "Channel ID, starting with UC."
           },
           "title": {
-            "type": "string"
+            "type": "string",
+            "description": "Channel name. Left out when you sent a channel ID."
           },
           "handle": {
-            "type": "string"
+            "type": "string",
+            "description": "Channel address with the handle, as YouTube gives it, e.g. \"http://www.youtube.com/@mkbhd\". Left out when you sent a channel ID."
           },
           "resolved_via": {
-            "type": "string"
+            "type": "string",
+            "description": "syntactic when the ID was already in what you sent, lookup when we asked YouTube."
           }
         }
       },
@@ -473,10 +529,12 @@
             "description": "plan_credits_left + topup_credits_left - the actual number of calls this key can still make. Use this, not plan_credits_left alone, to decide whether the key is out of credits."
           },
           "plan": {
-            "type": "string"
+            "type": "string",
+            "description": "The plan this key is on."
           },
           "rate_limit_per_minute": {
-            "type": "integer"
+            "type": "integer",
+            "description": "Requests this key may make per minute."
           }
         }
       },
@@ -489,13 +547,16 @@
         ],
         "properties": {
           "playlist_id": {
-            "type": "string"
+            "type": "string",
+            "description": "YouTube playlist ID."
           },
           "title": {
-            "type": "string"
+            "type": "string",
+            "description": "Playlist name."
           },
           "videos": {
             "type": "array",
+            "description": "The videos on this page, in playlist order.",
             "items": {
               "type": "object",
               "required": [
@@ -504,46 +565,57 @@
               ],
               "properties": {
                 "position": {
-                  "type": "integer"
+                  "type": "integer",
+                  "description": "Place in this page of results, starting at 1."
                 },
                 "id": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "11-character YouTube video ID. Pass it as v to /transcript."
                 },
                 "title": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Video title."
                 },
                 "link": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Watch URL."
                 },
                 "channel": {
                   "type": "object",
                   "description": "The video's channel. Left out by /channel/videos, where every row belongs to the channel you asked for.",
                   "properties": {
                     "name": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "Channel name."
                     },
                     "id": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "Channel ID, starting with UC."
                     }
                   }
                 },
                 "views": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Rounded, as YouTube shows it, e.g. \"28K\"."
                 },
                 "published_time": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Relative, as YouTube shows it, e.g. \"9h ago\"."
                 },
                 "length": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Length as YouTube shows it, e.g. \"11:37\"."
                 },
                 "thumbnail": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Image URL."
                 }
               }
             }
           },
           "has_more": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "true when another page exists. Pass continuation_token to get it."
           },
           "continuation_token": {
             "type": "string",
@@ -569,46 +641,57 @@
               ],
               "properties": {
                 "position": {
-                  "type": "integer"
+                  "type": "integer",
+                  "description": "Place in this page of results, starting at 1."
                 },
                 "id": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "11-character YouTube video ID. Pass it as v to /transcript."
                 },
                 "title": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Video title."
                 },
                 "link": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Watch URL."
                 },
                 "channel": {
                   "type": "object",
                   "description": "The video's channel. Left out by /channel/videos, where every row belongs to the channel you asked for.",
                   "properties": {
                     "name": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "Channel name."
                     },
                     "id": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "Channel ID, starting with UC."
                     }
                   }
                 },
                 "views": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Rounded, as YouTube shows it, e.g. \"28K\"."
                 },
                 "published_time": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Relative, as YouTube shows it, e.g. \"9h ago\"."
                 },
                 "length": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Length as YouTube shows it, e.g. \"11:37\"."
                 },
                 "thumbnail": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Image URL."
                 }
               }
             }
           },
           "has_more": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "true when another page exists. Pass continuation_token to get it."
           },
           "continuation_token": {
             "type": "string",
@@ -634,34 +717,43 @@
               ],
               "properties": {
                 "position": {
-                  "type": "integer"
+                  "type": "integer",
+                  "description": "Place in this page of results, starting at 1."
                 },
                 "id": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Playlist ID. Pass it as list to /playlist."
                 },
                 "title": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Playlist name."
                 },
                 "link": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Playlist URL."
                 },
                 "type": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "What YouTube calls it: playlist or show."
                 },
                 "video_count_text": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "As YouTube shows it, e.g. \"48 episodes\"."
                 },
                 "video_count": {
-                  "type": "integer"
+                  "type": "integer",
+                  "description": "The same count as a number."
                 },
                 "thumbnail": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Image URL."
                 }
               }
             }
           },
           "has_more": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "true when another page exists. Pass continuation_token to get it."
           },
           "continuation_token": {
             "type": "string",
@@ -686,31 +778,39 @@
               ],
               "properties": {
                 "position": {
-                  "type": "integer"
+                  "type": "integer",
+                  "description": "Place in this page of results, starting at 1."
                 },
                 "id": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Post ID."
                 },
                 "url": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Post URL."
                 },
                 "text": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "The words of the post."
                 },
                 "links": {
                   "type": "array",
+                  "description": "Links inside the post text.",
                   "items": {
                     "type": "string"
                   }
                 },
                 "published_time": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Relative, as YouTube shows it, e.g. \"2 weeks ago\"."
                 },
                 "likes": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "As YouTube shows it, e.g. \"46\"."
                 },
                 "comments": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Comment count as YouTube shows it. Left out when YouTube shows none."
                 },
                 "attachment": {
                   "type": "object",
@@ -720,7 +820,8 @@
             }
           },
           "has_more": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "true when another page exists. Pass continuation_token to get it."
           },
           "continuation_token": {
             "type": "string",
@@ -737,10 +838,12 @@
         ],
         "properties": {
           "video_id": {
-            "type": "string"
+            "type": "string",
+            "description": "The video you asked about."
           },
           "related": {
             "type": "array",
+            "description": "Videos YouTube suggests next to it.",
             "items": {
               "type": "object",
               "required": [
@@ -749,40 +852,50 @@
               ],
               "properties": {
                 "position": {
-                  "type": "integer"
+                  "type": "integer",
+                  "description": "Place in this page of results, starting at 1."
                 },
                 "id": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "11-character YouTube video ID. Pass it as v to /transcript."
                 },
                 "title": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Video title."
                 },
                 "link": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Watch URL."
                 },
                 "channel": {
                   "type": "object",
                   "description": "The video's channel. Left out by /channel/videos, where every row belongs to the channel you asked for.",
                   "properties": {
                     "name": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "Channel name."
                     },
                     "id": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "Channel ID, starting with UC."
                     }
                   }
                 },
                 "views": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Rounded, as YouTube shows it, e.g. \"28K\"."
                 },
                 "published_time": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Relative, as YouTube shows it, e.g. \"9h ago\"."
                 },
                 "length": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Length as YouTube shows it, e.g. \"11:37\"."
                 },
                 "thumbnail": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Image URL."
                 }
               }
             }
@@ -797,43 +910,54 @@
         ],
         "properties": {
           "channel_id": {
-            "type": "string"
+            "type": "string",
+            "description": "Channel ID, starting with UC."
           },
           "handle": {
-            "type": "string"
+            "type": "string",
+            "description": "Channel address with the handle, as YouTube gives it, e.g. \"http://www.youtube.com/@mkbhd\"."
           },
           "title": {
-            "type": "string"
+            "type": "string",
+            "description": "Channel name."
           },
           "avatar": {
-            "type": "string"
+            "type": "string",
+            "description": "Profile picture URL."
           },
           "has_banner": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "false when the channel has no banner."
           },
           "banner": {
             "type": "object",
             "description": "Present when the channel has a banner: the uncropped original, the largest crop, and every crop size YouTube serves.",
             "properties": {
               "original": {
-                "type": "string"
+                "type": "string",
+                "description": "URL of the uncropped image."
               },
               "largest": {
-                "type": "string"
+                "type": "string",
+                "description": "URL of the largest crop."
               },
               "sizes": {
                 "type": "array",
+                "description": "Every crop YouTube serves.",
                 "items": {
                   "type": "object",
                   "properties": {
                     "url": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "Image URL."
                     },
                     "width": {
-                      "type": "integer"
+                      "type": "integer",
+                      "description": "Pixels."
                     },
                     "height": {
-                      "type": "integer"
+                      "type": "integer",
+                      "description": "Pixels."
                     }
                   }
                 }
@@ -857,7 +981,8 @@
         ],
         "properties": {
           "channel_id": {
-            "type": "string"
+            "type": "string",
+            "description": "Channel ID, starting with UC."
           },
           "handle": {
             "type": "string",
@@ -899,10 +1024,12 @@
               "type": "object",
               "properties": {
                 "title": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Link text."
                 },
                 "url": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Link address as the channel shows it, often without https://."
                 }
               }
             },
@@ -919,7 +1046,8 @@
         ],
         "properties": {
           "channel_id": {
-            "type": "string"
+            "type": "string",
+            "description": "Channel ID, starting with UC."
           },
           "tracking_since": {
             "type": "string",
@@ -941,6 +1069,7 @@
               "properties": {
                 "date": {
                   "type": "string",
+                  "description": "The day, YYYY-MM-DD in UTC.",
                   "format": "date"
                 },
                 "subscribers": {
@@ -974,7 +1103,8 @@
         ],
         "properties": {
           "video_id": {
-            "type": "string"
+            "type": "string",
+            "description": "11-character YouTube video ID."
           },
           "likes": {
             "type": "integer",
@@ -989,24 +1119,28 @@
             "description": "Estimated star rating out of 5."
           },
           "view_count": {
-            "type": "integer"
+            "type": "integer",
+            "description": "Views, as Return YouTube Dislike last saw them."
           },
           "raw_likes": {
             "type": "integer",
             "description": "Likes as reported by Return YouTube Dislike's own users."
           },
           "raw_dislikes": {
-            "type": "integer"
+            "type": "integer",
+            "description": "Dislikes as reported by Return YouTube Dislike's own users."
           },
           "deleted": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "true when Return YouTube Dislike has the video marked as deleted."
           },
           "estimated": {
             "type": "boolean",
             "description": "Always true: YouTube no longer publishes dislikes."
           },
           "source": {
-            "type": "string"
+            "type": "string",
+            "description": "Where the estimate comes from: returnyoutubedislike.com."
           }
         }
       },
@@ -1018,29 +1152,35 @@
         ],
         "properties": {
           "video_id": {
-            "type": "string"
+            "type": "string",
+            "description": "11-character YouTube video ID."
           },
           "title": {
-            "type": "string"
+            "type": "string",
+            "description": "Video title."
           },
           "description": {
-            "type": "string"
+            "type": "string",
+            "description": "The video description."
           },
           "channel": {
             "type": "object",
             "properties": {
               "id": {
-                "type": "string"
+                "type": "string",
+                "description": "Channel ID, starting with UC."
               },
               "name": {
-                "type": "string"
+                "type": "string",
+                "description": "Channel name."
               },
               "subscribers": {
                 "type": "string",
                 "description": "Rounded label as YouTube shows it, e.g. \"4.56M subscribers\"."
               },
               "thumbnail": {
-                "type": "string"
+                "type": "string",
+                "description": "Profile picture URL."
               }
             }
           },
@@ -1061,30 +1201,37 @@
             "description": "Length in seconds."
           },
           "duration_formatted": {
-            "type": "string"
+            "type": "string",
+            "description": "The same length as text, e.g. \"3:33\"."
           },
           "thumbnails": {
             "type": "array",
+            "description": "The video image in each size YouTube serves.",
             "items": {
               "type": "object",
               "properties": {
                 "url": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Image URL."
                 },
                 "width": {
-                  "type": "integer"
+                  "type": "integer",
+                  "description": "Pixels."
                 },
                 "height": {
-                  "type": "integer"
+                  "type": "integer",
+                  "description": "Pixels."
                 }
               }
             }
           },
           "is_live": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "true while the video is a live stream on air."
           },
           "is_private": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "true when the video is private."
           },
           "keywords": {
             "type": "array",
@@ -1104,7 +1251,8 @@
         ],
         "properties": {
           "video_id": {
-            "type": "string"
+            "type": "string",
+            "description": "11-character YouTube video ID."
           },
           "comments": {
             "type": "array",
@@ -1116,26 +1264,32 @@
               ],
               "properties": {
                 "comment_id": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Comment ID."
                 },
                 "link": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "URL that opens the video at this comment."
                 },
                 "channel": {
                   "type": "object",
                   "description": "The commenter.",
                   "properties": {
                     "id": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "Channel ID, starting with UC."
                     },
                     "handle": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "The @handle, e.g. \"@mkbhd\"."
                     },
                     "link": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "Channel URL."
                     },
                     "thumbnail": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "Profile picture URL."
                     }
                   }
                 },
@@ -1144,20 +1298,27 @@
                   "description": "Relative, as YouTube shows it, e.g. \"7 years ago (edited)\"."
                 },
                 "text": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "The words of the comment."
                 },
                 "likes": {
                   "type": "string",
                   "description": "Rounded label, e.g. \"73K\"."
                 },
                 "replies": {
-                  "type": "integer"
+                  "type": "integer",
+                  "description": "Number of replies."
+                },
+                "replies_next_page_token": {
+                  "type": "string",
+                  "description": "Present when the comment has replies. Pass it as continuation, with the same v, to read the first ones (up to 10)."
                 }
               }
             }
           },
           "has_more": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "true when another page exists. Pass continuation_token to get it."
           },
           "continuation_token": {
             "type": "string",
@@ -1174,7 +1335,8 @@
         ],
         "properties": {
           "video_id": {
-            "type": "string"
+            "type": "string",
+            "description": "TikTok video ID."
           },
           "author": {
             "type": "string",
@@ -1194,6 +1356,7 @@
           },
           "segments": {
             "type": "array",
+            "description": "The caption lines, in order.",
             "items": {
               "type": "object",
               "required": [
@@ -1206,7 +1369,8 @@
                   "description": "Seconds from the start."
                 },
                 "text": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "The words of this line."
                 }
               }
             }
@@ -1224,35 +1388,44 @@
             "type": "object",
             "properties": {
               "id": {
-                "type": "string"
+                "type": "string",
+                "description": "Channel ID, starting with UC."
               },
               "title": {
-                "type": "string"
+                "type": "string",
+                "description": "Channel name."
               },
               "handle": {
-                "type": "string"
+                "type": "string",
+                "description": "Channel address with the handle, as YouTube gives it, e.g. \"http://www.youtube.com/@mkbhd\"."
               },
               "description": {
-                "type": "string"
+                "type": "string",
+                "description": "Channel description."
               },
               "subscribers": {
-                "type": "integer"
+                "type": "integer",
+                "description": "Subscriber count as a number, rounded by YouTube."
               },
               "videos": {
-                "type": "integer"
+                "type": "integer",
+                "description": "Number of videos, rounded by YouTube."
               },
               "avatar": {
-                "type": "string"
+                "type": "string",
+                "description": "Profile picture URL."
               }
             }
           },
           "videos_sections": {
             "type": "array",
+            "description": "Groups of videos.",
             "items": {
               "type": "object",
               "properties": {
                 "section_title": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Name of the group, e.g. \"Latest Videos\"."
                 },
                 "videos": {
                   "type": "array",
@@ -1264,25 +1437,32 @@
                     ],
                     "properties": {
                       "position": {
-                        "type": "integer"
+                        "type": "integer",
+                        "description": "Place in this page of results, starting at 1."
                       },
                       "id": {
-                        "type": "string"
+                        "type": "string",
+                        "description": "11-character YouTube video ID. Pass it as v to /transcript."
                       },
                       "title": {
-                        "type": "string"
+                        "type": "string",
+                        "description": "Video title."
                       },
                       "link": {
-                        "type": "string"
+                        "type": "string",
+                        "description": "Watch URL."
                       },
                       "views": {
-                        "type": "integer"
+                        "type": "integer",
+                        "description": "View count as a number, rounded by YouTube."
                       },
                       "length": {
-                        "type": "string"
+                        "type": "string",
+                        "description": "Length as YouTube shows it, e.g. \"11:37\"."
                       },
                       "published_time": {
-                        "type": "string"
+                        "type": "string",
+                        "description": "Relative, as YouTube shows it, e.g. \"9 hours ago\"."
                       }
                     }
                   }
@@ -1312,7 +1492,8 @@
             "schema": {
               "type": "string"
             },
-            "description": "YouTube video URL (full or short) or an 11-character video ID."
+            "description": "YouTube video URL (full or short) or an 11-character video ID.",
+            "example": "dQw4w9WgXcQ"
           },
           {
             "name": "language",
@@ -1557,14 +1738,18 @@
                     "value": {
                       "success": false,
                       "code": "MISSING_API_KEY",
-                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header."
+                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header. Create a key at https://getyoutubetranscript.com/developers. To read a single transcript without a key, paste the video link at https://getyoutubetranscript.com",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   },
                   "invalid": {
                     "value": {
                       "success": false,
                       "code": "INVALID_API_KEY",
-                      "message": "This API key is invalid or has been revoked."
+                      "message": "This API key is invalid or has been revoked. Check it or create a new one at https://getyoutubetranscript.com/developers",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   }
                 }
@@ -1838,14 +2023,18 @@
                     "value": {
                       "success": false,
                       "code": "MISSING_API_KEY",
-                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header."
+                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header. Create a key at https://getyoutubetranscript.com/developers. To read a single transcript without a key, paste the video link at https://getyoutubetranscript.com",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   },
                   "invalid": {
                     "value": {
                       "success": false,
                       "code": "INVALID_API_KEY",
-                      "message": "This API key is invalid or has been revoked."
+                      "message": "This API key is invalid or has been revoked. Check it or create a new one at https://getyoutubetranscript.com/developers",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   }
                 }
@@ -1940,7 +2129,8 @@
             "schema": {
               "type": "string"
             },
-            "description": "YouTube video URL (full or short) or an 11-character video ID."
+            "description": "YouTube video URL (full or short) or an 11-character video ID.",
+            "example": "dQw4w9WgXcQ"
           }
         ],
         "responses": {
@@ -1959,7 +2149,8 @@
                       "type": "boolean",
                       "enum": [
                         true
-                      ]
+                      ],
+                      "description": "Always true on a successful answer."
                     },
                     "data": {
                       "$ref": "#/components/schemas/TranscriptLanguages"
@@ -2015,14 +2206,18 @@
                     "value": {
                       "success": false,
                       "code": "MISSING_API_KEY",
-                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header."
+                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header. Create a key at https://getyoutubetranscript.com/developers. To read a single transcript without a key, paste the video link at https://getyoutubetranscript.com",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   },
                   "invalid": {
                     "value": {
                       "success": false,
                       "code": "INVALID_API_KEY",
-                      "message": "This API key is invalid or has been revoked."
+                      "message": "This API key is invalid or has been revoked. Check it or create a new one at https://getyoutubetranscript.com/developers",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   }
                 }
@@ -2216,7 +2411,8 @@
                       "type": "boolean",
                       "enum": [
                         true
-                      ]
+                      ],
+                      "description": "Always true on a successful answer."
                     },
                     "data": {
                       "$ref": "#/components/schemas/SearchResults"
@@ -2264,14 +2460,18 @@
                     "value": {
                       "success": false,
                       "code": "MISSING_API_KEY",
-                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header."
+                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header. Create a key at https://getyoutubetranscript.com/developers. To read a single transcript without a key, paste the video link at https://getyoutubetranscript.com",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   },
                   "invalid": {
                     "value": {
                       "success": false,
                       "code": "INVALID_API_KEY",
-                      "message": "This API key is invalid or has been revoked."
+                      "message": "This API key is invalid or has been revoked. Check it or create a new one at https://getyoutubetranscript.com/developers",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   }
                 }
@@ -2393,7 +2593,8 @@
             "schema": {
               "type": "string"
             },
-            "description": "Channel @handle, channel URL, or UC... id."
+            "description": "Channel @handle, channel URL, or UC... id.",
+            "example": "@TED"
           }
         ],
         "responses": {
@@ -2412,7 +2613,8 @@
                       "type": "boolean",
                       "enum": [
                         true
-                      ]
+                      ],
+                      "description": "Always true on a successful answer."
                     },
                     "data": {
                       "$ref": "#/components/schemas/ChannelResolved"
@@ -2453,14 +2655,18 @@
                     "value": {
                       "success": false,
                       "code": "MISSING_API_KEY",
-                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header."
+                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header. Create a key at https://getyoutubetranscript.com/developers. To read a single transcript without a key, paste the video link at https://getyoutubetranscript.com",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   },
                   "invalid": {
                     "value": {
                       "success": false,
                       "code": "INVALID_API_KEY",
-                      "message": "This API key is invalid or has been revoked."
+                      "message": "This API key is invalid or has been revoked. Check it or create a new one at https://getyoutubetranscript.com/developers",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   }
                 }
@@ -2594,7 +2800,8 @@
                       "type": "boolean",
                       "enum": [
                         true
-                      ]
+                      ],
+                      "description": "Always true on a successful answer."
                     },
                     "data": {
                       "$ref": "#/components/schemas/Credits"
@@ -2626,14 +2833,18 @@
                     "value": {
                       "success": false,
                       "code": "MISSING_API_KEY",
-                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header."
+                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header. Create a key at https://getyoutubetranscript.com/developers. To read a single transcript without a key, paste the video link at https://getyoutubetranscript.com",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   },
                   "invalid": {
                     "value": {
                       "success": false,
                       "code": "INVALID_API_KEY",
-                      "message": "This API key is invalid or has been revoked."
+                      "message": "This API key is invalid or has been revoked. Check it or create a new one at https://getyoutubetranscript.com/developers",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   }
                 }
@@ -2716,7 +2927,8 @@
                       "type": "boolean",
                       "enum": [
                         true
-                      ]
+                      ],
+                      "description": "Always true on a successful answer."
                     },
                     "data": {
                       "$ref": "#/components/schemas/PlaylistPage"
@@ -2767,14 +2979,18 @@
                     "value": {
                       "success": false,
                       "code": "MISSING_API_KEY",
-                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header."
+                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header. Create a key at https://getyoutubetranscript.com/developers. To read a single transcript without a key, paste the video link at https://getyoutubetranscript.com",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   },
                   "invalid": {
                     "value": {
                       "success": false,
                       "code": "INVALID_API_KEY",
-                      "message": "This API key is invalid or has been revoked."
+                      "message": "This API key is invalid or has been revoked. Check it or create a new one at https://getyoutubetranscript.com/developers",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   }
                 }
@@ -2906,7 +3122,8 @@
             "schema": {
               "type": "string"
             },
-            "description": "Channel @handle, channel URL, or UC... id."
+            "description": "Channel @handle, channel URL, or UC... id.",
+            "example": "@TED"
           }
         ],
         "responses": {
@@ -2925,7 +3142,8 @@
                       "type": "boolean",
                       "enum": [
                         true
-                      ]
+                      ],
+                      "description": "Always true on a successful answer."
                     },
                     "data": {
                       "$ref": "#/components/schemas/ChannelLatest"
@@ -2957,14 +3175,18 @@
                     "value": {
                       "success": false,
                       "code": "MISSING_API_KEY",
-                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header."
+                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header. Create a key at https://getyoutubetranscript.com/developers. To read a single transcript without a key, paste the video link at https://getyoutubetranscript.com",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   },
                   "invalid": {
                     "value": {
                       "success": false,
                       "code": "INVALID_API_KEY",
-                      "message": "This API key is invalid or has been revoked."
+                      "message": "This API key is invalid or has been revoked. Check it or create a new one at https://getyoutubetranscript.com/developers",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   }
                 }
@@ -3127,7 +3349,8 @@
                       "type": "boolean",
                       "enum": [
                         true
-                      ]
+                      ],
+                      "description": "Always true on a successful answer."
                     },
                     "data": {
                       "$ref": "#/components/schemas/ChannelVideosPage"
@@ -3175,14 +3398,18 @@
                     "value": {
                       "success": false,
                       "code": "MISSING_API_KEY",
-                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header."
+                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header. Create a key at https://getyoutubetranscript.com/developers. To read a single transcript without a key, paste the video link at https://getyoutubetranscript.com",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   },
                   "invalid": {
                     "value": {
                       "success": false,
                       "code": "INVALID_API_KEY",
-                      "message": "This API key is invalid or has been revoked."
+                      "message": "This API key is invalid or has been revoked. Check it or create a new one at https://getyoutubetranscript.com/developers",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   }
                 }
@@ -3362,7 +3589,8 @@
                       "type": "boolean",
                       "enum": [
                         true
-                      ]
+                      ],
+                      "description": "Always true on a successful answer."
                     },
                     "data": {
                       "$ref": "#/components/schemas/ChannelVideosPage"
@@ -3410,14 +3638,18 @@
                     "value": {
                       "success": false,
                       "code": "MISSING_API_KEY",
-                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header."
+                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header. Create a key at https://getyoutubetranscript.com/developers. To read a single transcript without a key, paste the video link at https://getyoutubetranscript.com",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   },
                   "invalid": {
                     "value": {
                       "success": false,
                       "code": "INVALID_API_KEY",
-                      "message": "This API key is invalid or has been revoked."
+                      "message": "This API key is invalid or has been revoked. Check it or create a new one at https://getyoutubetranscript.com/developers",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   }
                 }
@@ -3577,7 +3809,8 @@
                       "type": "boolean",
                       "enum": [
                         true
-                      ]
+                      ],
+                      "description": "Always true on a successful answer."
                     },
                     "data": {
                       "$ref": "#/components/schemas/ChannelPlaylistsPage"
@@ -3625,14 +3858,18 @@
                     "value": {
                       "success": false,
                       "code": "MISSING_API_KEY",
-                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header."
+                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header. Create a key at https://getyoutubetranscript.com/developers. To read a single transcript without a key, paste the video link at https://getyoutubetranscript.com",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   },
                   "invalid": {
                     "value": {
                       "success": false,
                       "code": "INVALID_API_KEY",
-                      "message": "This API key is invalid or has been revoked."
+                      "message": "This API key is invalid or has been revoked. Check it or create a new one at https://getyoutubetranscript.com/developers",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   }
                 }
@@ -3792,7 +4029,8 @@
                       "type": "boolean",
                       "enum": [
                         true
-                      ]
+                      ],
+                      "description": "Always true on a successful answer."
                     },
                     "data": {
                       "$ref": "#/components/schemas/ChannelPostsPage"
@@ -3842,14 +4080,18 @@
                     "value": {
                       "success": false,
                       "code": "MISSING_API_KEY",
-                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header."
+                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header. Create a key at https://getyoutubetranscript.com/developers. To read a single transcript without a key, paste the video link at https://getyoutubetranscript.com",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   },
                   "invalid": {
                     "value": {
                       "success": false,
                       "code": "INVALID_API_KEY",
-                      "message": "This API key is invalid or has been revoked."
+                      "message": "This API key is invalid or has been revoked. Check it or create a new one at https://getyoutubetranscript.com/developers",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   }
                 }
@@ -3981,7 +4223,8 @@
             "schema": {
               "type": "string"
             },
-            "description": "Channel @handle, URL, or UC... id."
+            "description": "Channel @handle, URL, or UC... id.",
+            "example": "@TED"
           }
         ],
         "responses": {
@@ -4000,7 +4243,8 @@
                       "type": "boolean",
                       "enum": [
                         true
-                      ]
+                      ],
+                      "description": "Always true on a successful answer."
                     },
                     "data": {
                       "$ref": "#/components/schemas/ChannelBanner"
@@ -4053,14 +4297,18 @@
                     "value": {
                       "success": false,
                       "code": "MISSING_API_KEY",
-                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header."
+                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header. Create a key at https://getyoutubetranscript.com/developers. To read a single transcript without a key, paste the video link at https://getyoutubetranscript.com",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   },
                   "invalid": {
                     "value": {
                       "success": false,
                       "code": "INVALID_API_KEY",
-                      "message": "This API key is invalid or has been revoked."
+                      "message": "This API key is invalid or has been revoked. Check it or create a new one at https://getyoutubetranscript.com/developers",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   }
                 }
@@ -4192,7 +4440,8 @@
             "schema": {
               "type": "string"
             },
-            "description": "Channel @handle, URL, or UC... id. Aliases: channel_id, channelId."
+            "description": "Channel @handle, URL, or UC... id. Aliases: channel_id, channelId.",
+            "example": "@TED"
           }
         ],
         "responses": {
@@ -4211,7 +4460,8 @@
                       "type": "boolean",
                       "enum": [
                         true
-                      ]
+                      ],
+                      "description": "Always true on a successful answer."
                     },
                     "data": {
                       "$ref": "#/components/schemas/ChannelAbout"
@@ -4262,14 +4512,18 @@
                     "value": {
                       "success": false,
                       "code": "MISSING_API_KEY",
-                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header."
+                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header. Create a key at https://getyoutubetranscript.com/developers. To read a single transcript without a key, paste the video link at https://getyoutubetranscript.com",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   },
                   "invalid": {
                     "value": {
                       "success": false,
                       "code": "INVALID_API_KEY",
-                      "message": "This API key is invalid or has been revoked."
+                      "message": "This API key is invalid or has been revoked. Check it or create a new one at https://getyoutubetranscript.com/developers",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   }
                 }
@@ -4394,7 +4648,8 @@
             "schema": {
               "type": "string"
             },
-            "description": "Channel @handle, URL, or UC... id. Aliases: channel_id, channelId."
+            "description": "Channel @handle, URL, or UC... id. Aliases: channel_id, channelId.",
+            "example": "@TED"
           },
           {
             "name": "days",
@@ -4425,7 +4680,8 @@
                       "type": "boolean",
                       "enum": [
                         true
-                      ]
+                      ],
+                      "description": "Always true on a successful answer."
                     },
                     "data": {
                       "$ref": "#/components/schemas/ChannelHistory"
@@ -4478,14 +4734,18 @@
                     "value": {
                       "success": false,
                       "code": "MISSING_API_KEY",
-                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header."
+                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header. Create a key at https://getyoutubetranscript.com/developers. To read a single transcript without a key, paste the video link at https://getyoutubetranscript.com",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   },
                   "invalid": {
                     "value": {
                       "success": false,
                       "code": "INVALID_API_KEY",
-                      "message": "This API key is invalid or has been revoked."
+                      "message": "This API key is invalid or has been revoked. Check it or create a new one at https://getyoutubetranscript.com/developers",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   }
                 }
@@ -4610,7 +4870,8 @@
             "schema": {
               "type": "string"
             },
-            "description": "YouTube video ID or full URL."
+            "description": "YouTube video ID or full URL.",
+            "example": "dQw4w9WgXcQ"
           }
         ],
         "responses": {
@@ -4629,7 +4890,8 @@
                       "type": "boolean",
                       "enum": [
                         true
-                      ]
+                      ],
+                      "description": "Always true on a successful answer."
                     },
                     "data": {
                       "$ref": "#/components/schemas/RelatedVideos"
@@ -4678,14 +4940,18 @@
                     "value": {
                       "success": false,
                       "code": "MISSING_API_KEY",
-                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header."
+                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header. Create a key at https://getyoutubetranscript.com/developers. To read a single transcript without a key, paste the video link at https://getyoutubetranscript.com",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   },
                   "invalid": {
                     "value": {
                       "success": false,
                       "code": "INVALID_API_KEY",
-                      "message": "This API key is invalid or has been revoked."
+                      "message": "This API key is invalid or has been revoked. Check it or create a new one at https://getyoutubetranscript.com/developers",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   }
                 }
@@ -4817,7 +5083,8 @@
             "schema": {
               "type": "string"
             },
-            "description": "YouTube video ID or full URL."
+            "description": "YouTube video ID or full URL.",
+            "example": "dQw4w9WgXcQ"
           }
         ],
         "responses": {
@@ -4836,7 +5103,8 @@
                       "type": "boolean",
                       "enum": [
                         true
-                      ]
+                      ],
+                      "description": "Always true on a successful answer."
                     },
                     "data": {
                       "$ref": "#/components/schemas/VideoDislikes"
@@ -4881,14 +5149,18 @@
                     "value": {
                       "success": false,
                       "code": "MISSING_API_KEY",
-                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header."
+                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header. Create a key at https://getyoutubetranscript.com/developers. To read a single transcript without a key, paste the video link at https://getyoutubetranscript.com",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   },
                   "invalid": {
                     "value": {
                       "success": false,
                       "code": "INVALID_API_KEY",
-                      "message": "This API key is invalid or has been revoked."
+                      "message": "This API key is invalid or has been revoked. Check it or create a new one at https://getyoutubetranscript.com/developers",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   }
                 }
@@ -5020,7 +5292,8 @@
             "schema": {
               "type": "string"
             },
-            "description": "YouTube video ID or full URL."
+            "description": "YouTube video ID or full URL.",
+            "example": "dQw4w9WgXcQ"
           }
         ],
         "responses": {
@@ -5039,7 +5312,8 @@
                       "type": "boolean",
                       "enum": [
                         true
-                      ]
+                      ],
+                      "description": "Always true on a successful answer."
                     },
                     "data": {
                       "$ref": "#/components/schemas/VideoDetails"
@@ -5095,14 +5369,18 @@
                     "value": {
                       "success": false,
                       "code": "MISSING_API_KEY",
-                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header."
+                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header. Create a key at https://getyoutubetranscript.com/developers. To read a single transcript without a key, paste the video link at https://getyoutubetranscript.com",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   },
                   "invalid": {
                     "value": {
                       "success": false,
                       "code": "INVALID_API_KEY",
-                      "message": "This API key is invalid or has been revoked."
+                      "message": "This API key is invalid or has been revoked. Check it or create a new one at https://getyoutubetranscript.com/developers",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   }
                 }
@@ -5224,7 +5502,7 @@
         ],
         "operationId": "getVideoComments",
         "summary": "Get a page of a video's comments",
-        "description": "Costs 1 credit per successful page. Top comments first: text, commenter, likes, reply count and age. For the next page pass the same 'v' plus 'continuation' (the previous response's data.continuation_token); has_more is false on the last page. A 404 COMMENTS_DISABLED means comments are turned off or the video does not exist.",
+        "description": "Costs 1 credit per successful page. Top comments first: text, commenter, likes, reply count and age. For the next page pass the same 'v' plus 'continuation' (the previous response's data.continuation_token); has_more is false on the last page. To read the first replies to a comment (up to 10), pass its replies_next_page_token as continuation. Paging returns most comments, not every one (260 of 282 in our test, 2026-12-30). A 404 COMMENTS_DISABLED means comments are turned off or the video does not exist.",
         "x-credit-cost": 1,
         "parameters": [
           {
@@ -5234,7 +5512,8 @@
             "schema": {
               "type": "string"
             },
-            "description": "YouTube video ID or full URL."
+            "description": "YouTube video ID or full URL.",
+            "example": "dQw4w9WgXcQ"
           },
           {
             "name": "continuation",
@@ -5262,7 +5541,8 @@
                       "type": "boolean",
                       "enum": [
                         true
-                      ]
+                      ],
+                      "description": "Always true on a successful answer."
                     },
                     "data": {
                       "$ref": "#/components/schemas/VideoCommentsPage"
@@ -5316,14 +5596,18 @@
                     "value": {
                       "success": false,
                       "code": "MISSING_API_KEY",
-                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header."
+                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header. Create a key at https://getyoutubetranscript.com/developers. To read a single transcript without a key, paste the video link at https://getyoutubetranscript.com",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   },
                   "invalid": {
                     "value": {
                       "success": false,
                       "code": "INVALID_API_KEY",
-                      "message": "This API key is invalid or has been revoked."
+                      "message": "This API key is invalid or has been revoked. Check it or create a new one at https://getyoutubetranscript.com/developers",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   }
                 }
@@ -5474,7 +5758,8 @@
                       "type": "boolean",
                       "enum": [
                         true
-                      ]
+                      ],
+                      "description": "Always true on a successful answer."
                     },
                     "data": {
                       "$ref": "#/components/schemas/TikTokTranscript"
@@ -5522,14 +5807,18 @@
                     "value": {
                       "success": false,
                       "code": "MISSING_API_KEY",
-                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header."
+                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header. Create a key at https://getyoutubetranscript.com/developers. To read a single transcript without a key, paste the video link at https://getyoutubetranscript.com",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   },
                   "invalid": {
                     "value": {
                       "success": false,
                       "code": "INVALID_API_KEY",
-                      "message": "This API key is invalid or has been revoked."
+                      "message": "This API key is invalid or has been revoked. Check it or create a new one at https://getyoutubetranscript.com/developers",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   }
                 }
@@ -5938,14 +6227,18 @@
                     "value": {
                       "success": false,
                       "code": "MISSING_API_KEY",
-                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header."
+                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header. Create a key at https://getyoutubetranscript.com/developers. To read a single transcript without a key, paste the video link at https://getyoutubetranscript.com",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   },
                   "invalid": {
                     "value": {
                       "success": false,
                       "code": "INVALID_API_KEY",
-                      "message": "This API key is invalid or has been revoked."
+                      "message": "This API key is invalid or has been revoked. Check it or create a new one at https://getyoutubetranscript.com/developers",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   }
                 }
@@ -6118,14 +6411,18 @@
                     "value": {
                       "success": false,
                       "code": "MISSING_API_KEY",
-                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header."
+                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header. Create a key at https://getyoutubetranscript.com/developers. To read a single transcript without a key, paste the video link at https://getyoutubetranscript.com",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   },
                   "invalid": {
                     "value": {
                       "success": false,
                       "code": "INVALID_API_KEY",
-                      "message": "This API key is invalid or has been revoked."
+                      "message": "This API key is invalid or has been revoked. Check it or create a new one at https://getyoutubetranscript.com/developers",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   }
                 }
@@ -6257,14 +6554,18 @@
                     "value": {
                       "success": false,
                       "code": "MISSING_API_KEY",
-                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header."
+                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header. Create a key at https://getyoutubetranscript.com/developers. To read a single transcript without a key, paste the video link at https://getyoutubetranscript.com",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   },
                   "invalid": {
                     "value": {
                       "success": false,
                       "code": "INVALID_API_KEY",
-                      "message": "This API key is invalid or has been revoked."
+                      "message": "This API key is invalid or has been revoked. Check it or create a new one at https://getyoutubetranscript.com/developers",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   }
                 }
@@ -6407,14 +6708,18 @@
                     "value": {
                       "success": false,
                       "code": "MISSING_API_KEY",
-                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header."
+                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header. Create a key at https://getyoutubetranscript.com/developers. To read a single transcript without a key, paste the video link at https://getyoutubetranscript.com",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   },
                   "invalid": {
                     "value": {
                       "success": false,
                       "code": "INVALID_API_KEY",
-                      "message": "This API key is invalid or has been revoked."
+                      "message": "This API key is invalid or has been revoked. Check it or create a new one at https://getyoutubetranscript.com/developers",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   }
                 }
@@ -6555,14 +6860,18 @@
                     "value": {
                       "success": false,
                       "code": "MISSING_API_KEY",
-                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header."
+                      "message": "Provide an API key via the Authorization: Bearer header or the x-api-key header. Create a key at https://getyoutubetranscript.com/developers. To read a single transcript without a key, paste the video link at https://getyoutubetranscript.com",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   },
                   "invalid": {
                     "value": {
                       "success": false,
                       "code": "INVALID_API_KEY",
-                      "message": "This API key is invalid or has been revoked."
+                      "message": "This API key is invalid or has been revoked. Check it or create a new one at https://getyoutubetranscript.com/developers",
+                      "keysUrl": "https://getyoutubetranscript.com/developers",
+                      "docsUrl": "https://getyoutubetranscript.com/docs"
                     }
                   }
                 }

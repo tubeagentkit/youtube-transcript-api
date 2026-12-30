@@ -434,6 +434,7 @@ Every error response has this shape:
 | 402 | `PAYMENT_REQUIRED` | Out of credits - response includes `creditsLeft` and `topupCreditsLeft`. For an AI transcript, also when the balance can't cover it; `credits_required` says how many it needs |
 | 404 | endpoint-specific (e.g. video/channel/playlist not found, no captions available) | Resource doesn't exist or has no transcript |
 | 404 | `VIDEO_UNAVAILABLE` | The video can't be read. When YouTube states the cause, transcript errors also carry `reason`: `private`, `age_restricted`, `members_only` or `removed` |
+| 404 | `TRANSCRIPT_DISABLED` | The video has no captions. For a stream that has not ended, it also carries `reason`: `live_now` or `upcoming`. Try again after it has ended |
 | 404 | `JOB_NOT_FOUND` | No AI transcript job with this id for your account |
 | 422 | `LIVE_STREAM` / `TOO_LONG` / `AUDIO_UNAVAILABLE` | AI transcripts only: a live or upcoming stream, a video over 4 hours, or audio that could not be read |
 | 429 | `RATE_LIMITED` | Rate limit exceeded for your plan tier - response includes `requestsThisMinute` |
