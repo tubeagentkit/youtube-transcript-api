@@ -6,7 +6,7 @@ Usage:
     GYT_API_KEY=sk_live_... python search.py "lofi beats"
     GYT_API_KEY=sk_live_... python search.py mkbhd --type channel
 
-Paginates automatically up to --max-pages using data.pagination.next_page_token.
+Paginates automatically up to --max-pages using data.continuation_token.
 
 Docs: https://getyoutubetranscript.com/docs
 """
@@ -69,7 +69,7 @@ def main() -> int:
             item_id = item.get("videoId") or item.get("channelId") or "?"
             print(f"  {item_id}  {title}")
 
-        page_token = (data.get("pagination") or {}).get("next_page_token")
+        page_token = data.get("continuation_token")
         if not page_token:
             break
 

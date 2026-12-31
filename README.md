@@ -251,7 +251,7 @@ Returns `status` (`queued` / `processing` / `completed`), counts, `credits_charg
 | Param | Required | Description |
 | --- | --- | --- |
 | `q` | yes, unless `page_token` is set | Search query, minimum 2 characters |
-| `page_token` | no | Continuation token from a previous response's `data.pagination.next_page_token` |
+| `page_token` | no | Continuation token from a previous response's `data.continuation_token` |
 | `type` | no | `video` (default) or `channel` - restricts to one kind, doesn't mix both |
 | `country` | no | Two-letter region code, e.g. `us` |
 | `language` | no | Result language hint, e.g. `en` |
@@ -456,7 +456,7 @@ A `429` response includes `requestsThisMinute` so you can back off accordingly.
 
 ## Pagination
 
-`search`, `playlist`, `channel/search`, `channel/videos`, `channel/playlists`, and `channel/posts` are all paginated the same way: the first response includes a continuation token (`data.pagination.next_page_token` for `/search`, `data.continuation_token` for the others). Pass that token back on the next call and drop the original query params. A missing/`null` token, or `has_more: false`, means there are no more pages.
+`search`, `playlist`, `channel/search`, `channel/videos`, `channel/playlists`, and `channel/posts` are all paginated the same way: the first response includes a continuation token, `data.continuation_token`. Pass that token back on the next call (as `page_token` for `/search`, as `continuation` for the others) and drop the original query params. A missing/`null` token, or `has_more: false`, means there are no more pages.
 
 ## Examples
 
