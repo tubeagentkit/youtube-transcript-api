@@ -1503,7 +1503,7 @@
               "type": "string",
               "default": "en"
             },
-            "description": "Caption language code, e.g. 'en', 'es'. The track is chosen in this order: the exact code, the same language in another region (pt returns a pt-BR track, pt-BR returns a pt track), then a track in another language. It is one request and one credit in every case; language_code in the response names the track you got."
+            "description": "Caption language code, e.g. 'en', 'es'. The track is chosen in this order: the exact code, the same language in another region (pt returns a pt-BR track, pt-BR returns a pt track), then a track in another language. It is one request and one credit in every case; language_code in the response names the track you got. A video in another language can also have automatic English captions, which are a translation of what was said, so for the original words pass the language spoken (e.g. 'ja')."
           },
           {
             "name": "timestamps",
@@ -3301,7 +3301,7 @@
         ],
         "operationId": "searchChannelVideos",
         "summary": "Search within one channel's videos",
-        "description": "Provide ('channel' and 'q') for a first page, or 'continuation' (from a previous response's data.continuation_token) to fetch the next page.",
+        "description": "Provide ('channel' and 'q') for a first page, or 'continuation' (from a previous response's data.continuation_token) to fetch the next page. The next page can repeat a video you already have, so remove duplicates by id.",
         "x-credit-cost": 1,
         "parameters": [
           {
