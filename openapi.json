@@ -47,12 +47,14 @@
     "schemas": {
       "Error": {
         "type": "object",
+        "description": "Every failed call answers with this shape. Branch on code; message is for people.",
         "properties": {
           "success": {
             "type": "boolean",
             "enum": [
               false
-            ]
+            ],
+            "description": "Always false on a failed call."
           },
           "code": {
             "type": "string",
@@ -95,6 +97,21 @@
             "type": "integer",
             "description": "Credits an AI transcript needs. Present on 402 PAYMENT_REQUIRED for mode=generate|auto."
           },
+          "keysUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "Where to create an API key. Present on 401."
+          },
+          "docsUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "This documentation. Present on 401."
+          },
+          "transcriptPage": {
+            "type": "string",
+            "format": "uri",
+            "description": "The video's page on our site, for reading it without a key. Present on 401 MISSING_API_KEY when the call was about one video."
+          },
           "job": {
             "$ref": "#/components/schemas/AiTranscriptJob"
           }
@@ -107,6 +124,7 @@
       },
       "Transcript": {
         "type": "object",
+        "description": "The transcript of one YouTube video, with its title, channel and language.",
         "required": [
           "video_id",
           "language_code",
@@ -223,6 +241,7 @@
       },
       "AiTranscriptJob": {
         "type": "object",
+        "description": "A speech-to-text job for a video without captions. Poll it until status is done or failed.",
         "required": [
           "job_id",
           "status",
@@ -287,6 +306,7 @@
       },
       "TranscriptLanguages": {
         "type": "object",
+        "description": "The caption languages one video has.",
         "required": [
           "video_id",
           "languages"
@@ -325,7 +345,8 @@
                   "enum": [
                     "manual",
                     "auto"
-                  ]
+                  ],
+                  "description": "'manual' (creator captions) or 'auto' (YouTube speech recognition)."
                 }
               }
             }
@@ -364,6 +385,7 @@
                 },
                 "channel": {
                   "type": "object",
+                  "description": "The channel that published the video.",
                   "properties": {
                     "name": {
                       "type": "string",
@@ -408,6 +430,7 @@
                 },
                 "thumbnail": {
                   "type": "object",
+                  "description": "The video image.",
                   "properties": {
                     "static": {
                       "type": "string",
@@ -484,6 +507,7 @@
       },
       "ChannelResolved": {
         "type": "object",
+        "description": "The channel ID behind a handle, URL or ID.",
         "required": [
           "channel_id",
           "resolved_via"
@@ -509,6 +533,7 @@
       },
       "Credits": {
         "type": "object",
+        "description": "What is left to spend on this account, and the limits of its plan.",
         "required": [
           "plan_credits_left",
           "topup_credits_left",
@@ -549,6 +574,7 @@
       },
       "PlaylistPage": {
         "type": "object",
+        "description": "One page of the videos in a playlist.",
         "required": [
           "playlist_id",
           "videos",
@@ -635,6 +661,7 @@
       },
       "ChannelVideosPage": {
         "type": "object",
+        "description": "One page of a channel's videos.",
         "required": [
           "videos",
           "has_more"
@@ -642,6 +669,7 @@
         "properties": {
           "videos": {
             "type": "array",
+            "description": "The videos on this page.",
             "items": {
               "type": "object",
               "required": [
@@ -711,6 +739,7 @@
       },
       "ChannelPlaylistsPage": {
         "type": "object",
+        "description": "One page of a channel's playlists.",
         "required": [
           "playlists",
           "has_more"
@@ -718,6 +747,7 @@
         "properties": {
           "playlists": {
             "type": "array",
+            "description": "The playlists on this page.",
             "items": {
               "type": "object",
               "required": [
@@ -773,6 +803,7 @@
       },
       "ChannelPostsPage": {
         "type": "object",
+        "description": "One page of a channel's posts.",
         "required": [
           "posts",
           "has_more"
@@ -780,6 +811,7 @@
         "properties": {
           "posts": {
             "type": "array",
+            "description": "The posts on this page.",
             "items": {
               "type": "object",
               "required": [
@@ -841,6 +873,7 @@
       },
       "RelatedVideos": {
         "type": "object",
+        "description": "The videos YouTube suggests next to a video.",
         "required": [
           "video_id",
           "related"
@@ -913,6 +946,7 @@
       },
       "ChannelBanner": {
         "type": "object",
+        "description": "A channel's banner image.",
         "required": [
           "channel_id",
           "has_banner"
@@ -977,6 +1011,7 @@
       },
       "ChannelAbout": {
         "type": "object",
+        "description": "What a channel's About panel shows: counts, join date, country and links.",
         "required": [
           "channel_id",
           "handle",
@@ -1048,6 +1083,7 @@
       },
       "ChannelHistory": {
         "type": "object",
+        "description": "A channel's subscriber, view and video counts, day by day.",
         "required": [
           "channel_id",
           "tracking_since",
@@ -1104,6 +1140,7 @@
       },
       "VideoDislikes": {
         "type": "object",
+        "description": "Estimated likes and dislikes of one video. YouTube does not publish dislikes.",
         "required": [
           "video_id",
           "likes",
@@ -1155,6 +1192,7 @@
       },
       "VideoDetails": {
         "type": "object",
+        "description": "Facts about one video: title, channel, views, likes, length and tags.",
         "required": [
           "video_id",
           "title"
@@ -1174,6 +1212,7 @@
           },
           "channel": {
             "type": "object",
+            "description": "The channel that published the video.",
             "properties": {
               "id": {
                 "type": "string",
@@ -1253,6 +1292,7 @@
       },
       "VideoCommentsPage": {
         "type": "object",
+        "description": "One page of the comments on a video, or of the replies to one comment.",
         "required": [
           "video_id",
           "comments",
@@ -1265,6 +1305,7 @@
           },
           "comments": {
             "type": "array",
+            "description": "The comments on this page.",
             "items": {
               "type": "object",
               "required": [
@@ -1338,6 +1379,7 @@
       },
       "TikTokTranscript": {
         "type": "object",
+        "description": "The captions of one TikTok video, line by line.",
         "required": [
           "video_id",
           "segments"
@@ -1388,6 +1430,7 @@
       },
       "ChannelLatest": {
         "type": "object",
+        "description": "A channel's profile and its newest uploads.",
         "required": [
           "channel",
           "videos_sections"
@@ -1395,6 +1438,7 @@
         "properties": {
           "channel": {
             "type": "object",
+            "description": "The channel itself.",
             "properties": {
               "id": {
                 "type": "string",
@@ -1438,6 +1482,7 @@
                 },
                 "videos": {
                   "type": "array",
+                  "description": "The videos in this group, newest first.",
                   "items": {
                     "type": "object",
                     "required": [
@@ -1478,6 +1523,409 @@
                 }
               }
             }
+          }
+        }
+      },
+      "BatchCreated": {
+        "type": "object",
+        "description": "A batch that was just queued, or the earlier one when the Idempotency-Key was used before.",
+        "required": [
+          "batch_id",
+          "status",
+          "language",
+          "timestamps",
+          "total",
+          "succeeded",
+          "failed",
+          "pending",
+          "webhook_status",
+          "created_at",
+          "completed_at",
+          "results_url"
+        ],
+        "properties": {
+          "batch_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Pass it as id to GET /batch."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "processing",
+              "completed",
+              "cancelled"
+            ],
+            "description": "queued and processing mean keep polling."
+          },
+          "language": {
+            "type": "string",
+            "description": "The caption language you asked for."
+          },
+          "timestamps": {
+            "type": "boolean",
+            "description": "Whether the results include 'segments'."
+          },
+          "total": {
+            "type": "integer",
+            "description": "Videos in the batch, after duplicates were removed."
+          },
+          "succeeded": {
+            "type": "integer",
+            "description": "Videos with a transcript so far."
+          },
+          "failed": {
+            "type": "integer",
+            "description": "Videos without one. Never charged."
+          },
+          "pending": {
+            "type": "integer",
+            "description": "Videos still to do."
+          },
+          "webhook_status": {
+            "type": "string",
+            "enum": [
+              "none",
+              "pending",
+              "delivered",
+              "failed"
+            ],
+            "description": "none when no webhook_url was given."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the batch was made."
+          },
+          "completed_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "When the last video was done. null until then."
+          },
+          "results_url": {
+            "type": "string",
+            "description": "The address to poll for this batch."
+          },
+          "webhook_secret": {
+            "type": "string",
+            "description": "Checks the signature of webhook calls. Shown once, only when webhook_url was given."
+          },
+          "idempotent_replay": {
+            "type": "boolean",
+            "description": "true when this batch was made by an earlier call with the same Idempotency-Key. Absent otherwise."
+          }
+        }
+      },
+      "BatchResults": {
+        "type": "object",
+        "description": "Where a batch stands, with one page of its results.",
+        "required": [
+          "batch_id",
+          "status",
+          "language",
+          "timestamps",
+          "total",
+          "succeeded",
+          "failed",
+          "pending",
+          "webhook_status",
+          "created_at",
+          "completed_at",
+          "results_url",
+          "credits_charged",
+          "items",
+          "next_offset"
+        ],
+        "properties": {
+          "batch_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Pass it as id to GET /batch."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "processing",
+              "completed",
+              "cancelled"
+            ],
+            "description": "queued and processing mean keep polling."
+          },
+          "language": {
+            "type": "string",
+            "description": "The caption language you asked for."
+          },
+          "timestamps": {
+            "type": "boolean",
+            "description": "Whether the results include 'segments'."
+          },
+          "total": {
+            "type": "integer",
+            "description": "Videos in the batch, after duplicates were removed."
+          },
+          "succeeded": {
+            "type": "integer",
+            "description": "Videos with a transcript so far."
+          },
+          "failed": {
+            "type": "integer",
+            "description": "Videos without one. Never charged."
+          },
+          "pending": {
+            "type": "integer",
+            "description": "Videos still to do."
+          },
+          "webhook_status": {
+            "type": "string",
+            "enum": [
+              "none",
+              "pending",
+              "delivered",
+              "failed"
+            ],
+            "description": "none when no webhook_url was given."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the batch was made."
+          },
+          "completed_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "When the last video was done. null until then."
+          },
+          "results_url": {
+            "type": "string",
+            "description": "The address to poll for this batch."
+          },
+          "credits_charged": {
+            "type": "integer",
+            "description": "Credits this batch has cost so far."
+          },
+          "items": {
+            "type": "array",
+            "description": "One entry per video, in the order you sent them. The transcript fields are there only when the video succeeded.",
+            "items": {
+              "type": "object",
+              "required": [
+                "position",
+                "video_id",
+                "status",
+                "charged"
+              ],
+              "properties": {
+                "position": {
+                  "type": "integer",
+                  "description": "Place in the batch, starting at 0."
+                },
+                "video_id": {
+                  "type": "string",
+                  "description": "11-character YouTube video ID."
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "pending",
+                    "succeeded",
+                    "failed"
+                  ],
+                  "description": "State of this video."
+                },
+                "charged": {
+                  "type": "boolean",
+                  "description": "Whether this video cost a credit."
+                },
+                "error_code": {
+                  "type": "string",
+                  "description": "Why there is no transcript, e.g. TRANSCRIPT_DISABLED. Absent otherwise."
+                },
+                "language_code": {
+                  "type": "string",
+                  "description": "Track actually returned. Can differ from requested_language: YouTube falls back to the track it has (e.g. 'en' to 'en-GB')."
+                },
+                "requested_language": {
+                  "type": "string",
+                  "description": "The language you asked for (en when you sent none)."
+                },
+                "caption_type": {
+                  "type": "string",
+                  "enum": [
+                    "manual",
+                    "auto",
+                    "ai",
+                    null
+                  ],
+                  "nullable": true,
+                  "description": "'manual' (creator captions), 'auto' (YouTube speech recognition), or 'ai' (our AI speech-to-text transcript, mode=generate|auto only). Null when unknown."
+                },
+                "title": {
+                  "type": "string",
+                  "description": "Video title."
+                },
+                "author_name": {
+                  "type": "string",
+                  "description": "Channel name."
+                },
+                "author_url": {
+                  "type": "string",
+                  "description": "Channel URL."
+                },
+                "thumbnail_url": {
+                  "type": "string",
+                  "description": "Image URL."
+                },
+                "transcript": {
+                  "type": "string",
+                  "description": "The whole transcript as one block of text."
+                },
+                "word_count": {
+                  "type": "integer",
+                  "description": "Number of words in transcript."
+                },
+                "fetched_at": {
+                  "type": "string",
+                  "description": "When this transcript was fetched or made.",
+                  "format": "date-time",
+                  "nullable": true
+                },
+                "segments": {
+                  "type": "array",
+                  "description": "Present only when timestamps=true. Times are in seconds.",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "start",
+                      "duration",
+                      "text"
+                    ],
+                    "properties": {
+                      "start": {
+                        "type": "number",
+                        "description": "Start time in seconds."
+                      },
+                      "duration": {
+                        "type": "number",
+                        "description": "How long the line is shown, in seconds."
+                      },
+                      "text": {
+                        "type": "string",
+                        "description": "The words of this line."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "next_offset": {
+            "type": "integer",
+            "nullable": true,
+            "description": "Pass it as offset to get the next page. null on the last one."
+          }
+        }
+      },
+      "FileTranscript": {
+        "type": "object",
+        "description": "The transcript of one audio or video file.",
+        "required": [
+          "transcript_id",
+          "status",
+          "status_text",
+          "source",
+          "title",
+          "language",
+          "duration_seconds",
+          "credits_charged",
+          "created_at",
+          "finished_at",
+          "error",
+          "text"
+        ],
+        "properties": {
+          "transcript_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Pass it as id to /files/transcript."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "awaiting_upload",
+              "uploading",
+              "queued",
+              "running",
+              "done",
+              "failed"
+            ],
+            "description": "done and failed are final."
+          },
+          "status_text": {
+            "type": "string",
+            "nullable": true,
+            "description": "The state in plain English. null once it is done or failed."
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "upload",
+              "link"
+            ],
+            "description": "Whether the file was uploaded or read from a link."
+          },
+          "title": {
+            "type": "string",
+            "nullable": true,
+            "description": "The title you gave, or the file name."
+          },
+          "language": {
+            "type": "string",
+            "nullable": true,
+            "description": "Language of the speech. null until known."
+          },
+          "duration_seconds": {
+            "type": "integer",
+            "nullable": true,
+            "description": "Length of the recording. null until known."
+          },
+          "credits_charged": {
+            "type": "integer",
+            "description": "Credits this transcript has cost. 0 for a failed one."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When it was started."
+          },
+          "finished_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "When it was done or failed. null until then."
+          },
+          "error": {
+            "type": "object",
+            "nullable": true,
+            "description": "Why it failed. null otherwise.",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "Stable error code, e.g. NO_SPEECH."
+              },
+              "message": {
+                "type": "string",
+                "description": "What went wrong, in plain English."
+              }
+            }
+          },
+          "text": {
+            "type": "string",
+            "nullable": true,
+            "description": "The whole transcript, in the format you asked for. null until it is done, and in lists without include_text."
           }
         }
       }
@@ -1566,7 +2014,8 @@
                       "type": "boolean",
                       "enum": [
                         true
-                      ]
+                      ],
+                      "description": "Always true on a successful answer."
                     },
                     "data": {
                       "$ref": "#/components/schemas/Transcript"
@@ -1695,14 +2144,16 @@
                       "type": "boolean",
                       "enum": [
                         true
-                      ]
+                      ],
+                      "description": "Always true on a successful answer."
                     },
                     "data": {
                       "type": "object",
                       "nullable": true,
                       "enum": [
                         null
-                      ]
+                      ],
+                      "description": "Always null until the transcript is done."
                     },
                     "job": {
                       "$ref": "#/components/schemas/AiTranscriptJob"
@@ -1950,7 +2401,8 @@
                       "type": "boolean",
                       "enum": [
                         true
-                      ]
+                      ],
+                      "description": "Always true on a successful answer."
                     },
                     "data": {
                       "$ref": "#/components/schemas/Transcript"
@@ -1994,6 +2446,34 @@
             "description": "Still queued or running. Wait poll_interval_seconds and poll again.",
             "content": {
               "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "job"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ],
+                      "description": "Always true on a successful answer."
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true,
+                      "enum": [
+                        null
+                      ],
+                      "description": "Always null until the transcript is done."
+                    },
+                    "job": {
+                      "$ref": "#/components/schemas/AiTranscriptJob"
+                    }
+                  }
+                },
                 "example": {
                   "success": true,
                   "data": null,
@@ -3157,6 +3637,36 @@
                     "data": {
                       "$ref": "#/components/schemas/ChannelLatest"
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "channel": {
+                      "id": "UCAuUUnT6oDeKwE6v1NGQxug",
+                      "title": "TED",
+                      "handle": "http://www.youtube.com/@TED",
+                      "description": "The TED Talks channel features the best talks...",
+                      "subscribers": 28100000,
+                      "videos": 5900,
+                      "avatar": "https://yt3.googleusercontent.com/..."
+                    },
+                    "videos_sections": [
+                      {
+                        "section_title": "Latest Videos",
+                        "videos": [
+                          {
+                            "position": 1,
+                            "id": "BydWNvvUuqA",
+                            "title": "How to Build the Network That Will Land You a Job | Stephen Oommen | TED",
+                            "link": "https://www.youtube.com/watch?v=BydWNvvUuqA",
+                            "views": 45000,
+                            "length": "16:48",
+                            "published_time": "9 hours ago"
+                          }
+                        ]
+                      }
+                    ]
                   }
                 }
               }
@@ -5963,7 +6473,8 @@
                 "properties": {
                   "email": {
                     "type": "string",
-                    "format": "email"
+                    "format": "email",
+                    "description": "Where the code is sent. Becomes the account address."
                   }
                 }
               }
@@ -5986,10 +6497,12 @@
                       "type": "boolean",
                       "enum": [
                         true
-                      ]
+                      ],
+                      "description": "Always true on a successful answer."
                     },
                     "message": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "What happens next, in plain English."
                     }
                   }
                 },
@@ -6002,6 +6515,44 @@
           },
           "400": {
             "description": "Missing or invalid email.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN: this email address cannot be used: a throwaway or placeholder address, or a domain that receives no mail. message says which.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED: too many sign-up attempts. Wait the number of seconds in the Retry-After header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until you can try again.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "INTERNAL_ERROR: the code could not be sent. Try again shortly.",
             "content": {
               "application/json": {
                 "schema": {
@@ -6035,12 +6586,14 @@
                 "properties": {
                   "email": {
                     "type": "string",
-                    "format": "email"
+                    "format": "email",
+                    "description": "The address the code was sent to."
                   },
                   "otp": {
                     "type": "string",
                     "minLength": 6,
-                    "maxLength": 6
+                    "maxLength": 6,
+                    "description": "The 6-digit code from the email."
                   },
                   "name": {
                     "type": "string",
@@ -6068,7 +6621,8 @@
                       "type": "boolean",
                       "enum": [
                         true
-                      ]
+                      ],
+                      "description": "Always true on a successful answer."
                     },
                     "api_key": {
                       "type": "string",
@@ -6085,6 +6639,44 @@
           },
           "400": {
             "description": "Missing fields, or an invalid/expired code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN: this email address cannot be used: a throwaway or placeholder address, or a domain that receives no mail. message says which.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED: too many sign-up attempts. Wait the number of seconds in the Retry-After header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until you can try again.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "INTERNAL_ERROR: the code could not be checked. Try again.",
             "content": {
               "application/json": {
                 "schema": {
@@ -6138,7 +6730,8 @@
                   },
                   "language": {
                     "type": "string",
-                    "default": "en"
+                    "default": "en",
+                    "description": "Caption language code for every video, such as en or es."
                   },
                   "timestamps": {
                     "type": "boolean",
@@ -6168,6 +6761,25 @@
             "description": "Idempotent replay: the batch created earlier with the same Idempotency-Key.",
             "content": {
               "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ],
+                      "description": "Always true on a successful answer."
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/BatchCreated"
+                    }
+                  }
+                },
                 "example": {
                   "success": true,
                   "data": {
@@ -6193,6 +6805,25 @@
             "description": "Queued. webhook_secret is returned once, only when webhook_url was given.",
             "content": {
               "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ],
+                      "description": "Always true on a successful answer."
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/BatchCreated"
+                    }
+                  }
+                },
                 "example": {
                   "success": true,
                   "data": {
@@ -6322,7 +6953,8 @@
             "schema": {
               "type": "string",
               "format": "uuid"
-            }
+            },
+            "description": "The batch_id from POST /batch."
           },
           {
             "name": "offset",
@@ -6332,7 +6964,8 @@
               "type": "integer",
               "minimum": 0,
               "default": 0
-            }
+            },
+            "description": "First video to return, starting at 0. Use next_offset from the page before."
           },
           {
             "name": "limit",
@@ -6343,7 +6976,8 @@
               "minimum": 1,
               "maximum": 50,
               "default": 20
-            }
+            },
+            "description": "How many videos to return."
           }
         ],
         "responses": {
@@ -6351,6 +6985,25 @@
             "description": "Status plus items[offset, offset+limit). next_offset is null on the last page.",
             "content": {
               "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ],
+                      "description": "Always true on a successful answer."
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/BatchResults"
+                    }
+                  }
+                },
                 "example": {
                   "success": true,
                   "data": {
@@ -6531,6 +7184,43 @@
             "description": "Started.",
             "content": {
               "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ],
+                      "description": "Always true on a successful answer."
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "transcript_id",
+                        "status"
+                      ],
+                      "properties": {
+                        "transcript_id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "description": "Pass it as id to /files/transcript."
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "queued"
+                          ],
+                          "description": "Always queued here. Poll /files/transcript for the result."
+                        }
+                      }
+                    }
+                  }
+                },
                 "example": {
                   "success": true,
                   "data": {
@@ -6667,7 +7357,8 @@
                 "vtt"
               ],
               "default": "text"
-            }
+            },
+            "description": "How text is written: plain, with a time on each line, or as an SRT or VTT subtitle file."
           }
         ],
         "responses": {
@@ -6675,6 +7366,25 @@
             "description": "The transcript record.",
             "content": {
               "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ],
+                      "description": "Always true on a successful answer."
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/FileTranscript"
+                    }
+                  }
+                },
                 "example": {
                   "success": true,
                   "data": {
@@ -6795,7 +7505,8 @@
               "enum": [
                 "done"
               ]
-            }
+            },
+            "description": "Send done to get finished transcripts only."
           },
           {
             "name": "limit",
@@ -6806,7 +7517,8 @@
               "minimum": 1,
               "maximum": 100,
               "default": 20
-            }
+            },
+            "description": "How many to return. With include_text=true: at most 10, which is then also the default."
           },
           {
             "name": "include_text",
@@ -6815,7 +7527,8 @@
             "schema": {
               "type": "boolean",
               "default": false
-            }
+            },
+            "description": "Send true to include the text of each transcript. Needs status=done."
           }
         ],
         "responses": {
@@ -6823,6 +7536,37 @@
             "description": "A list of transcript records (text null unless include_text).",
             "content": {
               "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ],
+                      "description": "Always true on a successful answer."
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "transcripts"
+                      ],
+                      "properties": {
+                        "transcripts": {
+                          "type": "array",
+                          "description": "The transcripts, newest first.",
+                          "items": {
+                            "$ref": "#/components/schemas/FileTranscript"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
                 "example": {
                   "success": true,
                   "data": {
