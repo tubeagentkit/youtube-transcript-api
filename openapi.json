@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "GetYouTubeTranscript API",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "YouTube transcripts, search, channel, and playlist data. Every request needs an API key, obtained from the dashboard or via the self-service /v1/signup flow. 1 credit = 1 successful request, except AI transcripts for videos with no captions (GET /transcript with mode=generate|auto), which cost 3 credits per minute of video; failed and rate-limited requests are never charged. See https://getyoutubetranscript.com/docs for full human-readable docs and https://getyoutubetranscript.com/youtube-mcp-server for the MCP server.",
     "contact": {
       "url": "https://getyoutubetranscript.com/contact"
